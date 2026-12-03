@@ -2675,6 +2675,16 @@
             return Array.from(new Set([base, ...followUps.map(suffix => (base + suffix).trim())])).slice(0, 3);
         }
 
+        function summarizeSearchExcerpts(results, deepResearch = false, greek = false) {
+            const excerpts = results.filter(result => result && result.snippet && result.snippet.trim().length > 24).slice(0, 3);
+            if (!excerpts.length) return greek ? 'Βρήκα σχετικές σελίδες, αλλά τα αποσπάσματα δεν έχουν αρκετές πληροφορίες για ασφαλή απάντηση. Άνοιξε τις παραπομπές για να δεις τις σελίδες.' : 'I found relevant source pages, but their search excerpts do not contain enough detail for a reliable answer. Open the citations below to read the full pages.';
+            const details = excerpts.map((result, index) => (greek ? 'Η πηγή [' : 'Source ') + (index + 1) + (greek ? '] αναφέρει: ' : ' says: ') + result.snippet.slice(0, 360) + ' [' + (index + 1) + '].').join(' ');
+            const opening = greek
+                ? (deepResearch ? 'Σύγκρινα αποσπάσματα από στοχευμένες αναζητήσεις. Οι πηγές αναφέρουν: ' : 'Σύντομη απάντηση από τα αποσπάσματα αναζήτησης: ')
+                : (deepResearch ? 'I compared the available excerpts from several focused searches. Here is what those sources say: ' : 'Here is a short answer from the search excerpts: ');
+            return opening + details + (greek ? ' Τα αποσπάσματα είναι σύντομα· άνοιξε τις παραπομπές για πλήρες πλαίσιο.' : ' These are excerpts rather than full pages, so open the citations for context.');
+        }
+
         async function answerWithWebSearch(message, query, chatMode, documentContext = '', deepResearch = false) {
             isGenerating = true;
             cancelRequested = false;
@@ -2688,6 +2698,8 @@
             let results = [];
             let searchFailed = false;
             let sourceReviewCompleted = false;
+            let excerptSummaryUsed = false;
+            const greekAnswer = languageSelect.value === 'el-GR' || containsGreekText(message);
             try {
                 statusText.textContent = webSearchCopy().searching;
                 const searchStartedAt = performance.now();
@@ -2709,19 +2721,21 @@
                     return;
                 }
                 if (!results.length) {
-                    responseNode.textContent = deepResearch ? 'I couldn’t find enough reliable sources after three focused searches, so I can’t give a dependable answer yet.' : webSearchCopy().noResults;
-                    setMessageEvidence(responseNode, deepResearch ? 'Insufficient evidence' : 'Generated from general knowledge', deepResearch ? 'Researcher · up to three searches · no source pages returned.' : 'Search completed · no matching result pages returned.');
+                    responseNode.textContent = deepResearch ? (greekAnswer ? 'Δεν βρήκα αρκετές αξιόπιστες πηγές μετά από τρεις στοχευμένες αναζητήσεις, οπότε δεν μπορώ να δώσω σίγουρη απάντηση.' : 'I couldn’t find enough reliable sources after three focused searches, so I can’t give a dependable answer yet.') : greekAnswer ? 'Δεν βρήκα σχετικά αποτελέσματα για να δώσω αξιόπιστη απάντηση.' : webSearchCopy().noResults;
+                    setMessageEvidence(responseNode, 'Insufficient evidence', deepResearch ? 'Researcher · up to three searches · no source pages returned.' : 'Search completed · no matching result pages returned.');
                     statusText.textContent = copy().ready;
+                    playReply(responseNode.textContent);
                     return;
                 }
                 const relevantResults = filterRelevantSearchResults(query, results, deepResearch);
                 const queryTerms = normalizeSearchText(query).match(/[\p{L}\p{N}]{3,}/gu) || [];
                 const coveredTerms = new Set(relevantResults.flatMap(result => queryTerms.filter(term => normalizeSearchText(result.title + ' ' + result.snippet).includes(term))));
                 if (!relevantResults.length || (deepResearch && queryTerms.length > 0 && coveredTerms.size < Math.min(2, new Set(queryTerms).size))) {
-                    responseNode.textContent = 'I don’t have enough reliable information to answer that from the search results I found.';
+                    responseNode.textContent = greekAnswer ? 'Τα αποτελέσματα δεν περιέχουν αρκετές αξιόπιστες πληροφορίες για να απαντήσω με σιγουριά.' : 'I don’t have enough reliable information to answer that from the search results I found.';
                     appendSearchSources(responseNode, relevantResults.length ? relevantResults : results.slice(0, 5));
                     setMessageEvidence(responseNode, 'Insufficient evidence', deepResearch ? 'Researcher · searches returned too little matching evidence.' : 'Search completed · results did not match the main terms in the question.');
                     statusText.textContent = copy().ready;
+                    playReply(responseNode.textContent);
                     return;
                 }
                 results = relevantResults;
@@ -2748,7 +2762,7 @@
                         statusText.textContent = copy().ready;
                         return;
                     }
-                    if (!answer.trim()) answer = 'Here are some pages I found. Open a source below to read more.';
+                    if (!answer.trim()) { answer = summarizeSearchExcerpts(results, deepResearch, greekAnswer); excerptSummaryUsed = true; }
                     if (answer.trim() && verifyAnswersToggle.checked) {
                         statusText.textContent = 'Checking claims against the source excerpts…';
                         try { answer = await verifyDraftAgainstSources(engine, message, answer, webContext); sourceReviewCompleted = true; }
@@ -2757,12 +2771,13 @@
                 } catch (error) {
                     if (cancelRequested) { responseNode.textContent = copy().stoppedLabel || 'Search stopped.'; statusText.textContent = copy().ready; return; }
                     searchFailed = true;
-                    answer = 'I found these pages. Open a source below to read more.';
+                    answer = summarizeSearchExcerpts(results, deepResearch, greekAnswer);
+                    excerptSummaryUsed = true;
                 }
                 responseNode.textContent = answer;
                 const searchLatency = activeReplyLatency || 0;
-                lastRequestTrace = (deepResearch ? 'Researcher · up to three searches · ' : 'Web search · ') + results.length + ' matching pages · ' + searchLatency + ' ms' + (sourceReviewCompleted ? ' · reviewed against excerpts' : verifyAnswersToggle.checked ? ' · source review unavailable' : '');
-                setMessageEvidence(responseNode, 'Checked via Web Search', lastRequestTrace);
+                lastRequestTrace = (deepResearch ? 'Researcher · up to three searches · ' : 'Web search · ') + results.length + ' matching pages · ' + searchLatency + ' ms' + (sourceReviewCompleted ? ' · reviewed against excerpts' : verifyAnswersToggle.checked ? ' · source review unavailable' : '') + (excerptSummaryUsed ? ' · spoken excerpt summary used' : '');
+                setMessageEvidence(responseNode, sourceReviewCompleted ? 'Checked via Web Search' : 'Based on Web Search', lastRequestTrace);
                 aiHistory.push({ role: 'user', content: message }, { role: 'assistant', content: answer });
                 aiHistory = aiHistory.slice(-8);
                 maybeOpenArtifact(answer);
@@ -2773,8 +2788,9 @@
                     statusText.textContent = copy().ready;
                 } else {
                     searchFailed = true;
-                    responseNode.textContent = webSearchCopy().failed;
-                    statusText.textContent = webSearchCopy().failed;
+                    responseNode.textContent = greekAnswer ? 'Δεν μπόρεσα να ολοκληρώσω την αναζήτηση αυτή τη στιγμή. Δοκίμασε ξανά σε λίγο.' : webSearchCopy().failed;
+                    statusText.textContent = responseNode.textContent;
+                    playReply(responseNode.textContent);
                     updateHealthPill('error');
                 }
             } finally {
@@ -3449,6 +3465,7 @@
             const utterance = new SpeechSynthesisUtterance(reply);
             activeUtterance = utterance;
             isSpeaking = true;
+            utterance.lang = containsGreekText(reply) ? 'el-GR' : languageSelect.value;
             const selectedVoice = (containsGreekText(reply) ? availableVoices.find(voice => voice.lang.toLocaleLowerCase().startsWith('el')) : null) || availableVoices.find(voice => voice.voiceURI === voiceSelect.value);
             if (selectedVoice) {
                 utterance.voice = selectedVoice;
