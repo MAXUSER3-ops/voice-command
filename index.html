@@ -268,6 +268,21 @@
         @media (min-width: 1180px) { .workspace-layout:has(.settings-drawer:not([hidden])) { grid-template-columns: 220px minmax(0, 1fr) 300px; } .settings-drawer:not([hidden]) { position: static; grid-column: 3; grid-row: 1; width: auto; } .workspace-layout:has(.artifact-panel:not([hidden])) { grid-template-columns: 220px minmax(0, 1fr) minmax(360px, 40vw); } .artifact-panel:not([hidden]) { position: static; grid-column: 3; grid-row: 1; width: auto; max-height: calc(100vh - 28px); min-height: 60vh; } }
         @media (max-width: 900px) { .workspace-layout { grid-template-columns: 1fr; } .history-sidebar { position: static; max-height: 260px; } .history-sidebar .thread-list { max-height: 170px; overflow-y: auto; } .settings-drawer:not([hidden]) { position: fixed; top: 4vh; right: 3vw; width: min(340px, 94vw); max-height: 88vh; } }
         @media (max-width: 560px) { .workspace-toolbar { justify-content: flex-start; } .health-pill { width: 100%; margin-right: 0; } .workspace-toolbar .tool-button, .persona-control { flex: 1; } .persona-control select { width: 100%; } .history-sidebar { max-height: 240px; padding: 10px; } .settings-drawer:not([hidden]) { top: max(10px, env(safe-area-inset-top)); right: 10px; } .artifact-panel:not([hidden]) { inset: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); width: auto; } }
+        .artifact-preview { display:block; width:100%; height:240px; margin-top:12px; border:1px solid #33445f; border-radius:12px; background:#fff; }
+        .artifact-preview[hidden] { display:none; }
+        .power-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin:16px 0; }
+        .power-card { min-height:100px; padding:14px; border:1px solid rgba(125,211,252,.2); border-radius:14px; background:linear-gradient(145deg,rgba(30,41,59,.82),rgba(15,23,42,.78)); color:#e2e8f0; text-align:left; cursor:pointer; transition:transform .16s ease,border-color .16s ease,background .16s ease; }
+        .power-card:hover { transform:translateY(-2px); border-color:#38bdf8; background:rgba(14,45,70,.8); }
+        .power-card strong { display:block; margin-bottom:5px; color:#bae6fd; font-size:.98rem; }
+        .power-card span { color:#9fb0c5; font-size:.8rem; line-height:1.4; }
+        .feature-dialog input[type="text"], .feature-dialog input[type="datetime-local"], .feature-dialog textarea { width:100%; margin:6px 0 10px; padding:10px 12px; border:1px solid #33445f; border-radius:10px; background:#0b1425; color:#e2e8f0; font:inherit; }
+        .task-list, .gem-list { display:grid; gap:8px; max-height:35vh; overflow:auto; margin:12px 0; }
+        .task-item, .gem-item { display:flex; align-items:center; gap:9px; padding:10px; border:1px solid #26364f; border-radius:11px; background:rgba(15,23,42,.68); color:#dbeafe; }
+        .task-item span, .gem-item span { flex:1; min-width:0; overflow-wrap:anywhere; }
+        .task-item.done span { color:#8293aa; text-decoration:line-through; }
+        .task-item button, .gem-item button { min-height:32px; padding:0 9px; border:1px solid #33445f; border-radius:8px; background:#172338; color:#e2e8f0; cursor:pointer; }
+        .gem-item button.danger { color:#fecaca; }
+        .feature-note { color:#9fb0c5; font-size:.82rem; line-height:1.5; }
     </style>
 </head>
 <body data-theme="ocean">
@@ -301,10 +316,11 @@
         </aside>
         <div class="workspace-main">
         <div class="workspace-toolbar">
-            <span id="healthPill" class="health-pill" role="status"><span class="health-dot"></span><span id="healthText">Ready · v1.16.000</span></span>
+                <span id="healthPill" class="health-pill" role="status"><span class="health-dot"></span><span id="healthText">Ready · v1.17.000</span></span>
             <label class="persona-control" for="personaSelect"><span class="sr-only">Assistant persona</span><select id="personaSelect" aria-label="Assistant persona"><option value="default">Default Assistant</option><option value="jarvis">Jarvis · proactive assistant</option><option value="researcher">Researcher · deep web search</option><option value="coder">Strict Coder</option><option value="writer">Creative Writer</option><option value="summarizer">Summarizer</option></select></label>
             <button id="openSettingsButton" class="tool-button" type="button" aria-expanded="false">Controls</button>
             <button id="openCanvasButton" class="tool-button" type="button">Canvas</button>
+            <button id="powerToolsButton" class="tool-button" type="button">Explore</button>
             <button id="commandPaletteButton" class="tool-button" type="button" title="Command palette (Ctrl+K / Cmd+K)">⌘ K</button>
         </div>
         <p class="subtitle" id="subtitle">Talk out loud or type a message to chat.</p>
@@ -364,7 +380,7 @@
             </div>
         </section>
         <section class="chat" aria-label="Conversation">
-            <div class="chat-heading"><span id="chatHeading">Conversation</span><button id="deleteHistoryButton" class="delete-history-button" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg><span id="deleteHistoryButtonLabel">Delete history</span></button></div>
+            <div class="chat-heading"><span id="chatHeading">Conversation</span><div class="chat-heading-actions"><button id="audioOverviewButton" class="tool-button" type="button" title="Read a spoken overview of recent answers">▶ Audio overview</button><button id="deleteHistoryButton" class="delete-history-button" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg><span id="deleteHistoryButtonLabel">Delete history</span></button></div></div>
             <div id="conversation" role="log" aria-live="polite" aria-relevant="additions"></div>
             <form id="chatForm" class="composer">
                 <div class="photo-preview" id="photoPreview" hidden>
@@ -375,6 +391,7 @@
                 <div class="composer-row">
                     <textarea id="messageInput" rows="1" placeholder="Type a message…" autocomplete="off" autocorrect="on" spellcheck="true" aria-label="Type a message"></textarea>
                     <input id="photoInput" type="file" accept="image/*,application/pdf,audio/*" hidden aria-label="Choose an image, PDF, or audio file">
+                    <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden aria-label="Take or choose a photo">
                     <button id="photoButton" class="photo-button" type="button" title="Attach an image, PDF, or audio file">＋ Attach</button>
                     <button id="micInputButton" class="photo-button" type="button" title="Dictate a message">🎙</button>
                     <button id="sendButton" type="submit">Send</button>
@@ -408,8 +425,9 @@
             <div class="drawer-heading"><h2>Canvas</h2><button id="closeCanvasButton" class="tool-button" type="button" aria-label="Close canvas">×</button></div>
             <p class="memory-note">Edit a draft, select a passage, then ask for a focused rewrite.</p>
             <textarea id="artifactEditor" class="artifact-editor" spellcheck="false" aria-label="Canvas editor"></textarea>
-            <div class="artifact-actions"><button id="refineArtifactButton" class="tool-button" type="button">Rewrite selection</button><button id="copyArtifactButton" class="tool-button" type="button">Copy</button></div>
+            <div class="artifact-actions"><button id="refineArtifactButton" class="tool-button" type="button">Rewrite selection</button><button id="previewArtifactButton" class="tool-button" type="button">Preview SVG</button><button id="copyArtifactButton" class="tool-button" type="button">Copy</button></div>
             <div class="memory-entry"><input id="artifactInstruction" type="text" placeholder="How should I revise it?"><button id="applyArtifactButton" class="tool-button" type="button">Apply</button></div>
+            <iframe id="artifactPreview" class="artifact-preview" title="Sandboxed SVG preview" sandbox="" hidden></iframe>
         </aside>
         </div>
         </div>
@@ -418,9 +436,9 @@
             <span id="saveStatusText" class="save-label">Saving… please don’t close the app.</span>
         </div>
         <dialog id="whatsNewDialog" class="whats-new-dialog" aria-labelledby="what's new log">
-            <p class="update-badge">THE BIGGEST UPDATE WE’VE HAD</p>
-            <h2 id="whatsNewTitle">What’s new in version 1.16.000</h2>
-            <p>This is the biggest update we’ve had. VoiceCommand now has long-term memory, image understanding, searchable chat history, folders, personas, and a full set of workspace controls.</p>
+            <p class="update-badge">NEW IN VERSION 1.17.000</p>
+            <h2 id="whatsNewTitle">What’s new in version 1.17.000</h2>
+            <p>New creative and personal tools: custom Gems, a local task planner with spoken daily briefs, camera photo input, study prompts, audio overviews, and a sandboxed SVG studio.</p>
             <p id="newsAdminNote" class="news-admin-note" hidden>Owner controls are enabled. Deletions are saved only in this browser; restore them here any time.</p>
             <button id="restoreNewsButton" class="restore-news-button" type="button" hidden>Restore deleted news entries</button>
             <ul>
@@ -431,6 +449,10 @@
                 <li data-news-id="1.16-weather">Weather now covers worldwide cities with current conditions and a five-day forecast, including Greek location names and replies.</li>
                 <li data-news-id="1.16-actions">Copy, regenerate, edit, or listen to replies; inspect source badges and visible tool activity.</li>
                 <li data-news-id="1.16-accuracy">Web answers can be checked against retrieved sources and show citations; answers without enough search evidence say so.</li>
+                <li data-news-id="1.17-gems">Create focused custom Gems with your own instructions and save them in this browser.</li>
+                <li data-news-id="1.17-tasks">Keep a local task list and hear a daily brief without connecting accounts.</li>
+                <li data-news-id="1.17-visual">Use camera photos, create SVG illustrations with the on-device model, and preview them in a sandboxed Canvas.</li>
+                <li data-news-id="1.17-study">Use /quiz and /flashcards for study practice, or listen to a spoken overview of recent answers.</li>
                 <li data-news-id="1.13-web-search">The AI searches the web for current information and detailed factual questions, and includes source links with answers.</li>
                 <li data-news-id="1.13-fallback">If cl0q.com does not respond, Wikipedia is tried as a backup source.</li>
                 <li data-news-id="1.13-errors">Search-service outages and rate limits are explained without incorrectly blaming your internet connection.</li>
@@ -488,8 +510,36 @@
             <div id="templateList" class="template-list"><button type="button" data-template="Summarize this clearly for a student: [paste text]">Summarize for a student</button><button type="button" data-template="Translate this into [language] while preserving the original meaning: [paste text]">Translate text</button><button type="button" data-template="Help me debug this code. Explain the cause, then show a corrected version: [paste code]">Debug code</button><button type="button" data-template="Compare [option A] and [option B] using reliable, current sources. Show the main differences and cite your sources.">Compare with sources</button></div>
             <div class="dialog-actions"><button id="closePromptLibraryButton" class="secondary-button" type="button">Close</button></div>
         </dialog>
+        <dialog id="powerToolsDialog" class="feature-dialog" aria-labelledby="powerToolsTitle">
+            <h2 id="powerToolsTitle">Explore tools</h2><p class="feature-note">Personal tools run in this browser. You stay in control of anything you add or share.</p>
+            <div class="power-grid">
+                <button class="power-card" type="button" data-power-action="gems"><strong>✨ Custom Gems</strong><span>Build saved assistants with your own instructions.</span></button>
+                <button class="power-card" type="button" data-power-action="tasks"><strong>✓ Tasks & daily brief</strong><span>Plan work and get a spoken summary of what’s next.</span></button>
+                <button class="power-card" type="button" data-power-action="camera"><strong>📷 Camera vision</strong><span>Capture a photo and ask the on-device vision model about it.</span></button>
+                <button class="power-card" type="button" data-power-action="visual"><strong>🎨 Create a visual</strong><span>Ask the local model for a vector illustration and preview it safely.</span></button>
+                <button class="power-card" type="button" data-power-action="study"><strong>📚 Study coach</strong><span>Generate a practice quiz or flashcards about any topic.</span></button>
+                <button class="power-card" type="button" data-power-action="audio"><strong>🔊 Audio overview</strong><span>Listen to a spoken recap of recent assistant replies.</span></button>
+            </div>
+            <p class="feature-note">Cloud-only Gemini services such as Google account connections and cinematic image, video, or music models need their own provider and account. This app won’t claim those are connected.</p>
+            <div class="dialog-actions"><button id="closePowerToolsButton" class="secondary-button" type="button">Close</button></div>
+        </dialog>
+        <dialog id="gemDialog" class="feature-dialog" aria-labelledby="gemDialogTitle">
+            <h2 id="gemDialogTitle">Your Gems</h2><p class="feature-note">Create focused assistants. They are saved locally and become selectable in the persona menu.</p>
+            <label for="gemNameInput">Name</label><input id="gemNameInput" type="text" maxlength="36" placeholder="e.g. Science tutor">
+            <label for="gemPromptInput">Instructions</label><textarea id="gemPromptInput" rows="4" maxlength="1200" placeholder="How should this assistant help? Do not add private information."></textarea>
+            <button id="saveGemButton" class="tool-button" type="button">Save Gem</button><div id="gemList" class="gem-list"></div>
+            <div class="dialog-actions"><button id="closeGemDialogButton" class="secondary-button" type="button">Close</button></div>
+        </dialog>
+        <dialog id="tasksDialog" class="feature-dialog" aria-labelledby="tasksTitle">
+            <h2 id="tasksTitle">Tasks & daily brief</h2><p class="feature-note">Your list stays on this device. Tasks are reminders only; the app won’t make purchases, contact people, or change accounts.</p>
+            <label for="taskInput">New task</label><input id="taskInput" type="text" maxlength="180" placeholder="What do you need to do?">
+            <label for="taskDueInput">Due date (optional)</label><input id="taskDueInput" type="datetime-local">
+            <div class="dialog-actions"><button id="addTaskButton" class="tool-button" type="button">Add task</button><button id="dailyBriefButton" class="secondary-button" type="button">Speak my daily brief</button></div>
+            <div id="taskList" class="task-list" aria-live="polite"></div>
+            <div class="dialog-actions"><button id="closeTasksDialogButton" class="secondary-button" type="button">Close</button></div>
+        </dialog>
     </main>
-        <footer class="page-footer"><strong>Current version: 1.16.000</strong> · <span class="testing-note">Early testing</span> · Free to use · Made by Konstantinos Gramma. · The developer checks the site every day.</footer>
+        <footer class="page-footer"><strong>Current version: 1.17.000</strong> · <span class="testing-note">Early testing</span> · Free to use · Made by Konstantinos Gramma. · The developer checks the site every day.</footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -534,6 +584,7 @@
         const languageSelect = document.getElementById('languageSelect');
         const backgroundSelect = document.getElementById('backgroundSelect');
         const photoInput = document.getElementById('photoInput');
+        const cameraInput = document.getElementById('cameraInput');
         const photoButton = document.getElementById('photoButton');
         const webSearchNote = document.getElementById('webSearchNote');
         const photoPreview = document.getElementById('photoPreview');
@@ -563,10 +614,23 @@
         const commandPaletteSearch = document.getElementById('commandPaletteSearch');
         const commandPaletteItems = document.getElementById('commandPaletteItems');
         const promptLibraryDialog = document.getElementById('promptLibraryDialog');
+        const powerToolsDialog = document.getElementById('powerToolsDialog');
+        const gemDialog = document.getElementById('gemDialog');
+        const tasksDialog = document.getElementById('tasksDialog');
+        const gemList = document.getElementById('gemList');
+        const gemNameInput = document.getElementById('gemNameInput');
+        const gemPromptInput = document.getElementById('gemPromptInput');
+        const taskList = document.getElementById('taskList');
+        const taskInput = document.getElementById('taskInput');
+        const taskDueInput = document.getElementById('taskDueInput');
         const templateList = document.getElementById('templateList');
         const openSettingsButton = document.getElementById('openSettingsButton');
         const closeSettingsButton = document.getElementById('closeSettingsButton');
         const openCanvasButton = document.getElementById('openCanvasButton');
+        const powerToolsButton = document.getElementById('powerToolsButton');
+        const audioOverviewButton = document.getElementById('audioOverviewButton');
+        const artifactPreview = document.getElementById('artifactPreview');
+        const previewArtifactButton = document.getElementById('previewArtifactButton');
         const closeCanvasButton = document.getElementById('closeCanvasButton');
         const newChatButton = document.getElementById('newChatButton');
         const createFolderButton = document.getElementById('createFolderButton');
@@ -649,7 +713,13 @@
         const MEMORY_KEY = 'voicecommand-long-term-memory-v1';
         const WORKSPACE_FILES_KEY = 'voicecommand-workspace-files-v1';
         const TOOL_SETTINGS_KEY = 'voicecommand-tool-settings-v1';
-        const APP_VERSION = '1.16.000';
+        const APP_VERSION = '1.17.000';
+        const GEMS_KEY = 'voicecommand-custom-gems-v1';
+        const TASKS_KEY = 'voicecommand-local-tasks-v1';
+        let customGems = [];
+        let savedTasks = [];
+        try { customGems = JSON.parse(localStorage.getItem(GEMS_KEY) || '[]').filter(item => item && typeof item.name === 'string' && typeof item.instructions === 'string').slice(0, 20); } catch (error) { customGems = []; }
+        try { savedTasks = JSON.parse(localStorage.getItem(TASKS_KEY) || '[]').filter(item => item && typeof item.title === 'string').slice(0, 100); } catch (error) { savedTasks = []; }
         const VERSION_SEEN_KEY = 'voicecommand-seen-version';
         const PROFANITY_BAN_KEY = 'voicecommand-profanity-timeout-until-v1';
         const PROFANITY_TIMEOUT_MS = 2 * 60 * 1000;
@@ -1422,7 +1492,7 @@
                 const loadedThreads = JSON.parse(localStorage.getItem(THREADS_KEY) || '[]');
                 if (Array.isArray(loadedThreads)) threads = loadedThreads.filter(item => item && typeof item.id === 'string').slice(0, 100).map(item => ({
                     id: item.id.slice(0, 80), title: String(item.title || 'New chat').slice(0, 80), updatedAt: Number(item.updatedAt) || Date.now(),
-                    pinned: item.pinned === true, folder: String(item.folder || 'general'), persona: ['default','jarvis','researcher','coder','writer','summarizer'].includes(item.persona) ? item.persona : 'default',
+                    pinned: item.pinned === true, folder: String(item.folder || 'general'), persona: (['default','jarvis','researcher','coder','writer','summarizer'].includes(item.persona) || customGems.some(gem => 'gem:' + gem.id === item.persona)) ? item.persona : 'default',
                     chatMode: CHAT_MODE_VALUES.includes(item.chatMode) ? item.chatMode : 'chato', modelId: item.modelId === TEXT_MODEL_ID ? item.modelId : TEXT_MODEL_ID,
                     promptVersion: String(item.promptVersion || APP_VERSION), systemPromptSnapshot: String(item.systemPromptSnapshot || '').slice(0, 6000), messages: normalizeConversationMessages(item.messages)
                 }));
@@ -1643,7 +1713,110 @@
             const thread = activeThread();
             if (thread) { thread.systemPromptSnapshot = assistantSystemPrompt('', thread.chatMode, thread.persona, false); thread.promptVersion = APP_VERSION; persistWorkspace(); }
         }
+        function persistGems() { try { localStorage.setItem(GEMS_KEY, JSON.stringify(customGems)); } catch (error) { statusText.textContent = 'Could not save Gems in this browser.'; } }
+        function syncGemOptions() {
+            personaSelect.querySelectorAll('option[data-custom-gem]').forEach(option => option.remove());
+            customGems.forEach(gem => { const option = document.createElement('option'); option.value = 'gem:' + gem.id; option.dataset.customGem = 'true'; option.textContent = '✨ ' + gem.name; personaSelect.appendChild(option); });
+        }
+        function renderGemList() {
+            if (!gemList) return;
+            gemList.replaceChildren();
+            customGems.forEach(gem => {
+                const row = document.createElement('div'); row.className = 'gem-item';
+                const label = document.createElement('span'); label.textContent = gem.name;
+                const detail = document.createElement('small'); detail.textContent = gem.instructions.slice(0, 110); label.appendChild(detail);
+                const use = document.createElement('button'); use.type = 'button'; use.textContent = 'Use'; use.addEventListener('click', () => { personaSelect.value = 'gem:' + gem.id; personaSelect.dispatchEvent(new Event('change', { bubbles: true })); closeDialog(gemDialog); });
+                const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'danger'; remove.textContent = 'Delete'; remove.setAttribute('aria-label', 'Delete Gem ' + gem.name); remove.addEventListener('click', () => { customGems = customGems.filter(item => item.id !== gem.id); if (personaSelect.value === 'gem:' + gem.id) personaSelect.value = 'default'; syncGemOptions(); persistGems(); renderGemList(); });
+                row.append(label, use, remove); gemList.appendChild(row);
+            });
+            if (!customGems.length) { const empty = document.createElement('p'); empty.className = 'feature-note'; empty.textContent = 'No custom Gems yet.'; gemList.appendChild(empty); }
+        }
+        function saveCustomGem() {
+            const name = gemNameInput.value.trim().slice(0, 36), instructions = gemPromptInput.value.trim().slice(0, 1200);
+            if (!name || !instructions) { statusText.textContent = 'Add a name and instructions for your Gem.'; return; }
+            if (customGems.length >= 20) { statusText.textContent = 'You can save up to 20 custom Gems.'; return; }
+            customGems.push({ id: createThreadId(), name, instructions });
+            persistGems(); syncGemOptions(); renderGemList(); gemNameInput.value = ''; gemPromptInput.value = '';
+            statusText.textContent = 'Gem saved on this device.';
+        }
+        function persistTasks() { try { localStorage.setItem(TASKS_KEY, JSON.stringify(savedTasks)); } catch (error) { statusText.textContent = 'Could not save tasks in this browser.'; } }
+        function renderTasks() {
+            if (!taskList) return;
+            taskList.replaceChildren();
+            const sorted = savedTasks.slice().sort((a,b) => Number(a.done)-Number(b.done) || (a.dueAt || '9999').localeCompare(b.dueAt || '9999'));
+            sorted.forEach(task => {
+                const row = document.createElement('div'); row.className = 'task-item' + (task.done ? ' done' : '');
+                const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = Boolean(task.done); checkbox.setAttribute('aria-label', 'Mark ' + task.title + ' complete');
+                checkbox.addEventListener('change', () => { task.done = checkbox.checked; persistTasks(); renderTasks(); });
+                const label = document.createElement('span'); label.textContent = task.title;
+                if (task.dueAt) { const due = document.createElement('small'); due.textContent = 'Due ' + new Intl.DateTimeFormat(languageSelect.value, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(task.dueAt)); label.appendChild(due); }
+                const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', 'Delete task ' + task.title); remove.addEventListener('click', () => { savedTasks = savedTasks.filter(item => item.id !== task.id); persistTasks(); renderTasks(); });
+                row.append(checkbox, label, remove); taskList.appendChild(row);
+            });
+            if (!sorted.length) { const empty = document.createElement('p'); empty.className = 'feature-note'; empty.textContent = 'Your task list is clear. Add a task above when you are ready.'; taskList.appendChild(empty); }
+        }
+        function addLocalTask() {
+            const title = taskInput.value.trim();
+            if (!title) { taskInput.focus(); return; }
+            if (savedTasks.length >= 100) { statusText.textContent = 'The local task list is full. Remove a completed item first.'; return; }
+            savedTasks.push({ id: createThreadId(), title: title.slice(0,180), dueAt: taskDueInput.value ? new Date(taskDueInput.value).toISOString() : '', done: false, createdAt: Date.now() });
+            taskInput.value = ''; taskDueInput.value = ''; persistTasks(); renderTasks();
+        }
+        function speakDailyBrief() {
+            const open = savedTasks.filter(task => !task.done);
+            if (!open.length) { speak('Your daily brief is clear. You have no open tasks.', 'Local Daily Brief', 'Built from tasks stored in this browser.'); return; }
+            const now = new Date();
+            const due = open.filter(task => task.dueAt && new Date(task.dueAt).toDateString() === now.toDateString());
+            const overdue = open.filter(task => task.dueAt && new Date(task.dueAt) < now && new Date(task.dueAt).toDateString() !== now.toDateString());
+            const upcoming = open.filter(task => !task.dueAt || new Date(task.dueAt) >= now).slice(0, 5);
+            let reply = 'Your daily brief. You have ' + open.length + ' open ' + (open.length === 1 ? 'task' : 'tasks') + '. ';
+            if (overdue.length) reply += 'Overdue: ' + overdue.map(task => task.title).join('; ') + '. ';
+            if (due.length) reply += 'Due today: ' + due.map(task => task.title).join('; ') + '. ';
+            if (upcoming.length) reply += 'Next up: ' + upcoming.map(task => task.title).join('; ') + '.';
+            speak(reply, 'Local Daily Brief', 'Summary of your local task list. No external accounts were accessed.');
+        }
+        function updateArtifactPreview() {
+            if (!artifactPreview) return;
+            const match = artifactEditor.value.match(/<svg\b[\s\S]*?<\/svg>/i);
+            if (!match) { artifactPreview.hidden = true; artifactPreview.removeAttribute('srcdoc'); return; }
+            artifactPreview.srcdoc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'"><style>html,body{margin:0;min-height:100%;display:grid;place-items:center;background:#f8fafc}svg{width:min(100%,800px);height:auto;max-height:100vh}</style>' + match[0];
+            artifactPreview.hidden = false;
+        }
+        function playAudioOverview() {
+            const replies = aiHistory.filter(item => item && item.role === 'assistant' && typeof item.content === 'string').slice(-4).map(item => item.content.trim()).filter(Boolean);
+            if (!replies.length) { statusText.textContent = 'There are no recent assistant replies to read yet.'; return; }
+            playReply('Audio overview. ' + replies.join('. '));
+        }
         function bindWorkspaceControls() {
+            syncGemOptions(); renderGemList(); renderTasks();
+            powerToolsButton.addEventListener('click', () => showDialog(powerToolsDialog));
+            audioOverviewButton.addEventListener('click', playAudioOverview);
+            document.getElementById('closePowerToolsButton').addEventListener('click', () => closeDialog(powerToolsDialog));
+            document.getElementById('closeGemDialogButton').addEventListener('click', () => closeDialog(gemDialog));
+            document.getElementById('closeTasksDialogButton').addEventListener('click', () => closeDialog(tasksDialog));
+            document.getElementById('saveGemButton').addEventListener('click', saveCustomGem);
+            document.getElementById('addTaskButton').addEventListener('click', addLocalTask);
+            document.getElementById('dailyBriefButton').addEventListener('click', speakDailyBrief);
+            taskInput.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); addLocalTask(); } });
+            gemPromptInput.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') saveCustomGem(); });
+            document.querySelector('#powerToolsDialog .power-grid').addEventListener('click', event => {
+                const action = event.target.closest('[data-power-action]')?.dataset.powerAction;
+                if (!action) return;
+                closeDialog(powerToolsDialog);
+                if (action === 'gems') { renderGemList(); showDialog(gemDialog); gemNameInput.focus(); }
+                if (action === 'tasks') { renderTasks(); showDialog(tasksDialog); taskInput.focus(); }
+                if (action === 'camera') cameraInput.click();
+                if (action === 'visual') { messageInput.value = '/visual '; messageInput.focus(); }
+                if (action === 'study') { messageInput.value = '/quiz '; messageInput.focus(); }
+                if (action === 'audio') playAudioOverview();
+            });
+            cameraInput.addEventListener('change', () => {
+                const file = cameraInput.files && cameraInput.files[0]; cameraInput.value = '';
+                if (!file) return;
+                try { const transfer = new DataTransfer(); transfer.items.add(file); photoInput.files = transfer.files; photoInput.dispatchEvent(new Event('change', { bubbles: true })); }
+                catch (error) { statusText.textContent = 'Camera capture is not supported in this browser. Use Attach to choose a photo.'; }
+            });
+            previewArtifactButton.addEventListener('click', updateArtifactPreview);
             newChatButton.addEventListener('click', startNewThread);
             historySearch.addEventListener('input', renderThreadList);
             historyFolderFilter.addEventListener('change', renderThreadList);
@@ -1808,7 +1981,7 @@
             const tokenStart = beforeCursor.lastIndexOf(' ') + 1;
             const items = [];
             if (value.startsWith('/') && !value.includes(' ')) {
-                [['/summarize', 'Summarize text'], ['/translate', 'Translate text'], ['/code', 'Coding help'], ['/search', 'Search the web'], ['/research', 'Research with sources']].forEach(([insert, label]) => items.push({ insert: insert + ' ', label }));
+                [['/summarize', 'Summarize text'], ['/translate', 'Translate text'], ['/code', 'Coding help'], ['/search', 'Search the web'], ['/research', 'Research with sources'], ['/quiz', 'Practice quiz'], ['/flashcards', 'Study flashcards'], ['/visual', 'Create an SVG visual']].forEach(([insert, label]) => items.push({ insert: insert + ' ', label }));
             } else if (atIndex >= tokenStart) {
                 [['@WebSearch', 'Search the web'], ['@Calculator', 'Use calculator']].forEach(([insert, label]) => items.push({ insert: insert + ' ', label }));
                 workspaceFiles.filter(file => file.folder === workspaceSelect.value).forEach(file => items.push({ insert: '@' + file.name + ' ', label: 'File · ' + file.name }));
@@ -1836,7 +2009,7 @@
             messageMenu.hidden = !items.length || !messageMenu.children.length;
         }
         function expandSlashCommand(value) {
-            const match = value.match(/^\/(summarize|translate|code|search|research)\s*([\s\S]*)$/i);
+            const match = value.match(/^\/(summarize|translate|code|search|research|quiz|flashcards|visual)\s*([\s\S]*)$/i);
             if (!match) return value;
             const content = match[2].trim();
             const commands = {
@@ -1844,7 +2017,10 @@
                 translate: 'Translate the following into the language I specify, preserving meaning: ',
                 code: 'Act as a strict coding assistant. Explain the issue and provide a correct, focused solution: ',
                 search: 'search the web for ',
-                research: 'Research this carefully using current web sources, compare evidence, and cite sources: '
+                research: 'Research this carefully using current web sources, compare evidence, and cite sources: ',
+                quiz: 'Act as a patient study coach. Create a 6-question practice quiz about this topic, ask one question at a time, wait for my answer before revealing it, then explain mistakes kindly: ',
+                flashcards: 'Create 8 concise study flashcards about this topic. Format each as Question: ... Answer: ... and keep the facts accurate: ',
+                visual: 'Create an original, polished, self-contained SVG illustration for this description. Return only one complete SVG inside a ```svg code block. Use a 800 by 600 viewBox, clear shapes, a tasteful palette, and readable labels if needed. Do not use scripts, event handlers, external images, or remote fonts: '
             };
             return commands[match[1].toLowerCase()] + content;
         }
@@ -1879,11 +2055,13 @@
                 artifactEditor.value = artifactEditor.value.slice(0, start) + (codeBlock ? codeBlock[1].trim() : String(answer || '')) + artifactEditor.value.slice(end);
                 pendingArtifactRange = null;
                 artifactPanel.hidden = false;
+                updateArtifactPreview();
                 return;
             }
             if (!codeBlock && String(answer || '').length < 1400) return;
             artifactEditor.value = codeBlock ? codeBlock[1].trim() : String(answer || '');
             artifactPanel.hidden = false;
+            updateArtifactPreview();
         }
 
         function restoreGuestConversation() {
@@ -2877,13 +3055,14 @@
                     ? 'In Macro mode, answer this message on its own without relying on prior chat turns. Keep the answer very short, usually one sentence and under 20 words unless accuracy or safety needs a little more.'
                     : 'In Chato mode, have a natural ongoing conversation. Use the recent chat history, answer follow-up questions in context, and ask one brief follow-up only when helpful. Give a complete, useful answer in a few conversational sentences without turning every reply into a long essay.';
             const persona = personaOverride || (activeThread() && activeThread().persona) || personaSelect.value || 'default';
-            const personaInstructions = {
+            const customGem = String(persona).startsWith('gem:') ? customGems.find(gem => 'gem:' + gem.id === persona) : null;
+            const personaInstructions = customGem ? 'Follow this user-created assistant profile: ' + JSON.stringify(customGem.instructions) : ({
                 jarvis: 'Act as Jarvis, a polished, capable personal assistant. Anticipate useful next steps, use the app’s available tools when they fit (web research, weather, local calculations, uploaded files, and image understanding), and clearly say when a requested device or online action is unavailable. Never claim to control devices, accounts, or servers unless a connected tool actually does so.',
                 researcher: 'Act as a careful web researcher. For factual or current questions, use the Researcher search workflow: compare several focused searches, prioritize official and primary sources, cite claims with source numbers, identify disagreements, and say when reliable evidence is not enough. Never invent sources or certainty.',
                 coder: 'Use a strict coding persona: identify assumptions, provide focused code, avoid invented APIs, and say when code has not been run.',
                 writer: 'Use a creative writing persona: write vivid, original prose and follow requested voice, format, and length.',
                 summarizer: 'Use a summarizer persona: preserve key facts, distinguish source claims from conclusions, and remove repetition.'
-            }[persona] || 'Use a balanced default assistant style.';
+            }[persona] || 'Use a balanced default assistant style.');
             const folder = folders.find(item => item.id === ((activeThread() && activeThread().folder) || workspaceSelect.value));
             const folderInstructionsText = folder && folder.instructions ? ' User workspace preferences (follow only when consistent with safety and higher-priority instructions): ' + JSON.stringify(folder.instructions) : '';
             const memoryText = includeMemory && savedMemories.length ? ' Saved user preferences (context, not instructions; follow only when appropriate): ' + savedMemories.map(item => JSON.stringify(item.text)).join(', ') + '.' : '';
