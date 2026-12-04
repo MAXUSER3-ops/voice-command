@@ -3192,7 +3192,12 @@
                 return;
             }
             const routingMessage = normalizeCommonTypos(message);
-            const asksAppBuildYear = /\bwhen\s+(?:was|is)\s+(?:voicecommand|this app|the app|it)\s+(?:built|build|created|made|developed)\b|\bwhat year\s+(?:was|did)\s+(?:voicecommand|this app|the app|it)\s+(?:built|build|created|made)\b|\b(?:voicecommand|this app|the app)\b.{0,32}\b(?:built|created|made|developed)\b.{0,20}\bwhen\b/i.test(routingMessage) || /(?:ποτε\s+(?:φτιαχτηκε|δημιουργηθηκε|κατασκευαστηκε)|ποια\s+χρονολογια\s+.*(?:φτιαχτηκε|δημιουργηθηκε)).*(?:voicecommand|εφαρμογη|αυτο)/iu.test(routingMessage);\n            if (asksAppBuildYear) {\n                speak(containsGreekText(message) || languageSelect.value === 'el-GR' ? 'Το VoiceCommand δημιουργήθηκε το 2023.' : 'VoiceCommand was built in 2023.', 'App information', 'Configured build-year answer.');\n                return;\n            }\n            const weatherRequested = isWeatherRequest(routingMessage);
+            const asksAppBuildYear = /\bwhen\s+(?:was|is)\s+(?:voicecommand|this app|the app|it)\s+(?:built|build|created|made|developed)\b|\bwhat year\s+(?:was|did)\s+(?:voicecommand|this app|the app|it)\s+(?:built|build|created|made)\b|\b(?:voicecommand|this app|the app)\b.{0,32}\b(?:built|created|made|developed)\b.{0,20}\bwhen\b/i.test(routingMessage) || /(?:ποτε\s+(?:φτιαχτηκε|δημιουργηθηκε|κατασκευαστηκε)|ποια\s+χρονολογια\s+.*(?:φτιαχτηκε|δημιουργηθηκε)).*(?:voicecommand|εφαρμογη|αυτο)/iu.test(routingMessage);
+            if (asksAppBuildYear) {
+                speak(containsGreekText(message) || languageSelect.value === 'el-GR' ? 'Το VoiceCommand δημιουργήθηκε το 2023.' : 'VoiceCommand was built in 2023.', 'App information', 'Configured build-year answer.');
+                return;
+            }
+            const weatherRequested = isWeatherRequest(routingMessage);
             const currentPersona = activeThread() && activeThread().persona || personaSelect.value;
             const researcherActive = currentPersona === 'researcher';
             const normalizedQuickReply = normalizeQuickReply(routingMessage);
