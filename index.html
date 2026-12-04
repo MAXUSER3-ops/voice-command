@@ -283,6 +283,32 @@
         .task-item button, .gem-item button { min-height:32px; padding:0 9px; border:1px solid #33445f; border-radius:8px; background:#172338; color:#e2e8f0; cursor:pointer; }
         .gem-item button.danger { color:#fecaca; }
         .feature-note { color:#9fb0c5; font-size:.82rem; line-height:1.5; }
+        .entry-screen { max-width:860px; margin:clamp(22px,6vh,58px) auto 0; padding:clamp(22px,4vw,36px); border-color:rgba(125,211,252,.25); border-radius:26px; background:radial-gradient(ellipse at 92% 0,rgba(56,189,248,.13),transparent 40%),linear-gradient(145deg,rgba(18,31,52,.96),rgba(10,17,31,.94)); }
+        .entry-eyebrow { margin:0 0 9px; color:#7dd3fc; font-size:.72rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+        .entry-screen h2 { font-size:clamp(1.6rem,4vw,2.1rem); letter-spacing:-.03em; }
+        .entry-prompt { max-width:54ch; color:#d5e1ef; }
+        .welcome-feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:20px 0; }
+        .welcome-feature { padding:13px 14px; border:1px solid rgba(148,163,184,.16); border-radius:14px; background:rgba(15,23,42,.56); }
+        .welcome-feature strong { display:block; margin-bottom:4px; color:#e0f2fe; font-size:.86rem; }
+        .welcome-feature span { color:#94a3b8; font-size:.76rem; line-height:1.4; }
+        .entry-news-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+        .entry-news-actions button { min-height:42px; margin:0; padding:0 13px; border-radius:11px; font:inherit; font-size:.88rem; font-weight:700; cursor:pointer; }
+        .whats-new-button { border-color:rgba(56,189,248,.36); background:rgba(8,47,73,.35); color:#bae6fd; }
+        .whats-new-video-button { border:1px solid rgba(129,140,248,.4); background:linear-gradient(135deg,rgba(79,70,229,.36),rgba(14,116,144,.28)); color:#e0e7ff; }
+        .whats-new-video-button:hover { border-color:#a5b4fc; filter:brightness(1.1); }
+        .tour-stage { position:relative; display:grid; min-height:310px; align-content:center; padding:clamp(24px,6vw,48px); overflow:hidden; border:1px solid rgba(125,211,252,.24); border-radius:22px; background:radial-gradient(circle at 82% 18%,rgba(129,140,248,.3),transparent 34%),radial-gradient(circle at 15% 92%,rgba(34,211,238,.18),transparent 35%),linear-gradient(145deg,#101d33,#0a1020); }
+        .tour-stage::after { content:""; position:absolute; inset:-60% auto -60% -30%; width:32%; transform:rotate(22deg); background:linear-gradient(90deg,transparent,rgba(186,230,253,.12),transparent); animation:tour-sweep 5s ease-in-out infinite; pointer-events:none; }
+        @keyframes tour-sweep { 0%,35% { left:-35%; } 75%,100% { left:120%; } }
+        .tour-kicker { color:#7dd3fc; font-size:.75rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+        .tour-stage h2 { max-width:18ch; margin:12px 0 8px; font-size:clamp(1.8rem,5vw,2.8rem); letter-spacing:-.04em; }
+        .tour-stage p { max-width:55ch; color:#cbd5e1; line-height:1.6; }
+        .tour-progress { height:4px; margin-top:18px; overflow:hidden; border-radius:99px; background:#26364f; }
+        .tour-progress span { display:block; width:0; height:100%; background:linear-gradient(90deg,#22d3ee,#818cf8); transition:width .25s ease; }
+        .tour-controls { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; color:#94a3b8; font-size:.82rem; }
+        .tour-controls button { min-height:38px; padding:0 12px; border:1px solid #33445f; border-radius:10px; background:#172338; color:#e2e8f0; font:inherit; cursor:pointer; }
+        .kg-credit { color:#91a0b5; font-size:.72rem; letter-spacing:.03em; }
+        .chat-heading-actions { display:flex; align-items:center; gap:8px; }
+        @media (max-width:560px) { .welcome-feature-grid { grid-template-columns:1fr; } .entry-news-actions { display:grid; grid-template-columns:1fr 1fr; } .entry-news-actions button { padding:0 8px; font-size:.8rem; } .tour-stage { min-height:270px; } }
     </style>
 </head>
 <body data-theme="ocean">
@@ -292,15 +318,17 @@
             <h1>VoiceCommand</h1>
         </div>
         <section id="entryScreen" class="entry-screen" aria-labelledby="entryTitle">
+            <p class="entry-eyebrow">A clearer space to think, create, and get things done</p>
             <h2 id="entryTitle">Welcome to VoiceCommand</h2>
-            <p class="entry-prompt" id="entryPrompt">Choose how you want to start.</p>
+            <p class="entry-prompt" id="entryPrompt">Your AI workspace for helpful answers, thoughtful research, and creative work.</p>
+            <div class="welcome-feature-grid" aria-label="VoiceCommand features"><div class="welcome-feature"><strong>Ask naturally</strong><span>Type or speak in English or Greek.</span></div><div class="welcome-feature"><strong>Research clearly</strong><span>Get spoken answers with visible sources.</span></div><div class="welcome-feature"><strong>Keep work together</strong><span>Organize chats, files, tasks, and custom assistants.</span></div></div>
             <p class="entry-autosave-note" id="entryAutosaveNote">Chats, folders, workspace files, and memories stay in this browser. Google sync backs up the active chat text; photos and workspace data stay on this device.</p>
             <div class="entry-actions">
                 <button id="googleSyncButton" class="google-sync-button" type="button">Sync Google account</button>
                 <button id="guestModeButton" class="guest-mode-button" type="button">Continue as guest</button>
             </div>
             <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
-            <button id="whatsNewButton" class="whats-new-button" type="button" aria-haspopup="dialog">What's new!</button>
+            <div class="entry-news-actions"><button id="whatsNewButton" class="whats-new-button" type="button" aria-haspopup="dialog">What’s new</button><button id="whatsNewVideoButton" class="whats-new-video-button" type="button" aria-haspopup="dialog">▶ Watch update video</button></div>
         </section>
         <div id="chatApp" class="chat-app" hidden>
         <div class="workspace-layout">
@@ -316,7 +344,7 @@
         </aside>
         <div class="workspace-main">
         <div class="workspace-toolbar">
-                <span id="healthPill" class="health-pill" role="status"><span class="health-dot"></span><span id="healthText">Ready · v1.17.000</span></span>
+                <span id="healthPill" class="health-pill" role="status"><span class="health-dot"></span><span id="healthText">Ready · v1.18.000</span></span>
             <label class="persona-control" for="personaSelect"><span class="sr-only">Assistant persona</span><select id="personaSelect" aria-label="Assistant persona"><option value="default">Default Assistant</option><option value="jarvis">Jarvis · proactive assistant</option><option value="researcher">Researcher · deep web search</option><option value="coder">Strict Coder</option><option value="writer">Creative Writer</option><option value="summarizer">Summarizer</option></select></label>
             <button id="openSettingsButton" class="tool-button" type="button" aria-expanded="false">Controls</button>
             <button id="openCanvasButton" class="tool-button" type="button">Canvas</button>
@@ -436,9 +464,9 @@
             <span id="saveStatusText" class="save-label">Saving… please don’t close the app.</span>
         </div>
         <dialog id="whatsNewDialog" class="whats-new-dialog" aria-labelledby="what's new log">
-            <p class="update-badge">NEW IN VERSION 1.17.000</p>
-            <h2 id="whatsNewTitle">What’s new in version 1.17.000</h2>
-            <p>New creative and personal tools: custom Gems, a local task planner with spoken daily briefs, camera photo input, study prompts, audio overviews, and a sandboxed SVG studio.</p>
+            <p class="update-badge">NEW IN VERSION 1.18.000</p>
+            <h2 id="whatsNewTitle">What’s new in version 1.18.000</h2>
+            <p>A cleaner welcome screen, a guided update tour, and easier ways to find the tools you use most.</p>
             <p id="newsAdminNote" class="news-admin-note" hidden>Owner controls are enabled. Deletions are saved only in this browser; restore them here any time.</p>
             <button id="restoreNewsButton" class="restore-news-button" type="button" hidden>Restore deleted news entries</button>
             <ul>
@@ -453,6 +481,8 @@
                 <li data-news-id="1.17-tasks">Keep a local task list and hear a daily brief without connecting accounts.</li>
                 <li data-news-id="1.17-visual">Use camera photos, create SVG illustrations with the on-device model, and preview them in a sandboxed Canvas.</li>
                 <li data-news-id="1.17-study">Use /quiz and /flashcards for study practice, or listen to a spoken overview of recent answers.</li>
+                <li data-news-id="1.18-home">The welcome screen now groups the main choices clearly and has a watchable animated update tour.</li>
+                <li data-news-id="1.18-brand">The testing label has been removed and the footer now includes a KG Corporation project credit.</li>
                 <li data-news-id="1.13-web-search">The AI searches the web for current information and detailed factual questions, and includes source links with answers.</li>
                 <li data-news-id="1.13-fallback">If cl0q.com does not respond, Wikipedia is tried as a backup source.</li>
                 <li data-news-id="1.13-errors">Search-service outages and rate limits are explained without incorrectly blaming your internet connection.</li>
@@ -479,7 +509,7 @@
                 <h3>Version 1.9.0</h3>
                 <ul>
                     <li data-news-id="1.9-sync">Google sign-in and cross-device chat text sync were added through Supabase. Guest mode and its browser auto-save remain available.</li>
-                    <li data-news-id="1.9-brand">The VoiceCommand title was enlarged and the footer changed to Early testing.</li>
+                    <li data-news-id="1.9-brand">The VoiceCommand title was enlarged and the page branding was refreshed.</li>
                 </ul>
                 <h3>Version 1.8.0</h3>
                 <ul>
@@ -492,6 +522,12 @@
             </details>
             <p>You can reopen this update log from the entry screen any time.</p>
             <button id="closeWhatsNewButton" class="dialog-close" type="button">Close</button>
+        </dialog>
+        <dialog id="whatsNewVideoDialog" class="whats-new-dialog" aria-labelledby="tourHeading">
+            <p class="update-badge">VOICECOMMAND · VERSION 1.18.000</p>
+            <div class="tour-stage"><span class="tour-kicker">A quick look around</span><h2 id="tourHeading">A clearer start.</h2><p id="tourCopy" aria-live="polite">Meet a calmer home screen built to help you get started quickly.</p><div class="tour-progress" aria-hidden="true"><span id="tourProgressBar"></span></div></div>
+            <div class="tour-controls"><span id="tourCounter">Scene 1 of 4</span><div><button id="tourPauseButton" type="button">Pause</button> <button id="tourNextButton" type="button">Next →</button></div></div>
+            <div class="dialog-actions"><button id="closeWhatsNewVideoButton" class="dialog-close" type="button">Close tour</button></div>
         </dialog>
         <dialog id="deleteHistoryDialog" class="delete-history-dialog" aria-labelledby="deleteHistoryTitle" aria-describedby="deleteHistoryDescription">
             <div class="delete-dialog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></div>
@@ -539,7 +575,7 @@
             <div class="dialog-actions"><button id="closeTasksDialogButton" class="secondary-button" type="button">Close</button></div>
         </dialog>
     </main>
-        <footer class="page-footer"><strong>Current version: 1.17.000</strong> · <span class="testing-note">Early testing</span> · Free to use · Made by Konstantinos Gramma. · The developer checks the site every day.</footer>
+        <footer class="page-footer"><strong>Current version: 1.18.000</strong> · Free to use · Made by Konstantinos Gramma. · <span class="kg-credit">KG Corporation · project credit</span></footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -551,6 +587,8 @@
         const googleSyncButton = document.getElementById('googleSyncButton');
         const accountStatus = document.getElementById('accountStatus');
         const whatsNewButton = document.getElementById('whatsNewButton');
+        const whatsNewVideoButton = document.getElementById('whatsNewVideoButton');
+        const whatsNewVideoDialog = document.getElementById('whatsNewVideoDialog');
         const whatsNewDialog = document.getElementById('whatsNewDialog');
         const closeWhatsNewButton = document.getElementById('closeWhatsNewButton');
         const newsAdminNote = document.getElementById('newsAdminNote');
@@ -713,7 +751,7 @@
         const MEMORY_KEY = 'voicecommand-long-term-memory-v1';
         const WORKSPACE_FILES_KEY = 'voicecommand-workspace-files-v1';
         const TOOL_SETTINGS_KEY = 'voicecommand-tool-settings-v1';
-        const APP_VERSION = '1.17.000';
+        const APP_VERSION = '1.18.000';
         const GEMS_KEY = 'voicecommand-custom-gems-v1';
         const TASKS_KEY = 'voicecommand-local-tasks-v1';
         let customGems = [];
@@ -1118,6 +1156,34 @@
             if (typeof whatsNewDialog.showModal === 'function') whatsNewDialog.showModal();
             else whatsNewDialog.setAttribute('open', '');
         });
+        const updateTourScenes = [
+            { title: 'A clearer start.', copy: 'Meet a calmer home screen built to help you get started quickly.' },
+            { title: 'Find your tools.', copy: 'Open Explore for custom Gems, tasks, camera vision, study prompts, and creative tools.' },
+            { title: 'Get answers your way.', copy: 'Chat, research with sources, and listen to replies in English or Greek.' },
+            { title: 'Keep everything together.', copy: 'Organize chats and files in workspaces, then continue with Canvas and saved memory.' }
+        ];
+        let updateTourIndex = 0, updateTourTimer = 0;
+        function renderUpdateTourScene() {
+            const scene = updateTourScenes[updateTourIndex];
+            document.getElementById('tourHeading').textContent = scene.title;
+            document.getElementById('tourCopy').textContent = scene.copy;
+            document.getElementById('tourCounter').textContent = 'Scene ' + (updateTourIndex + 1) + ' of ' + updateTourScenes.length;
+            document.getElementById('tourProgressBar').style.width = ((updateTourIndex + 1) / updateTourScenes.length * 100) + '%';
+        }
+        function advanceUpdateTour() { updateTourIndex = (updateTourIndex + 1) % updateTourScenes.length; renderUpdateTourScene(); }
+        function startUpdateTour() { clearInterval(updateTourTimer); updateTourTimer = window.setInterval(advanceUpdateTour, 4800); }
+        whatsNewVideoButton.addEventListener('click', () => {
+            updateTourIndex = 0; renderUpdateTourScene();
+            if (typeof whatsNewVideoDialog.showModal === 'function') whatsNewVideoDialog.showModal(); else whatsNewVideoDialog.setAttribute('open', '');
+            document.getElementById('tourPauseButton').textContent = 'Pause'; startUpdateTour();
+        });
+        document.getElementById('tourNextButton').addEventListener('click', advanceUpdateTour);
+        document.getElementById('tourPauseButton').addEventListener('click', event => {
+            if (updateTourTimer) { clearInterval(updateTourTimer); updateTourTimer = 0; event.currentTarget.textContent = 'Resume'; }
+            else { startUpdateTour(); event.currentTarget.textContent = 'Pause'; }
+        });
+        document.getElementById('closeWhatsNewVideoButton').addEventListener('click', () => { clearInterval(updateTourTimer); updateTourTimer = 0; if (typeof whatsNewVideoDialog.close === 'function') whatsNewVideoDialog.close(); else whatsNewVideoDialog.removeAttribute('open'); });
+        whatsNewVideoDialog.addEventListener('close', () => { clearInterval(updateTourTimer); updateTourTimer = 0; });
         closeWhatsNewButton.addEventListener('click', () => {
             if (typeof whatsNewDialog.close === 'function') whatsNewDialog.close();
             else whatsNewDialog.removeAttribute('open');
