@@ -3010,7 +3010,8 @@
             return typeof text === 'string' && text.trim().length > 0 && text.length <= 14000 && !/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/u.test(text);
         }
         async function streamValidatedAnswer(engine, messages, options, responseNode) {
-            const maxAttempts = modelProfileSelect.value === 'deep' ? 3 : 2;\n            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+            const maxAttempts = modelProfileSelect.value === 'deep' ? 3 : 2;
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
                 let draft = '';
                 try {
                     const stream = await engine.chat.completions.create({ messages, stream: true, ...options });
