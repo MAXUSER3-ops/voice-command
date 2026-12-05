@@ -46,7 +46,7 @@
         .whats-new-button { margin-top: 8px; border: 1px solid #a16207; background: rgba(120, 53, 15, .28); color: #fde68a; }
         .whats-new-button:hover { background: rgba(146, 64, 14, .5); }
         .save-indicator { position: fixed; z-index: 20; top: max(10px, calc(env(safe-area-inset-top) + 8px)); right: max(12px, env(safe-area-inset-right)); display: flex; align-items: center; gap: 8px; max-width: min(360px, calc(100vw - 24px)); padding: 8px 12px; border: 1px solid #854d0e; border-radius: 999px; background: rgba(30, 24, 18, .96); color: #fed7aa; font-size: .82rem; line-height: 1.3; box-shadow: 0 8px 24px rgba(0, 0, 0, .32); }
-        .save-indicator[hidden], .chat-app[hidden], .whats-new-button[hidden] { display: none !important; }
+        .save-indicator[hidden], .chat-app[hidden], .entry-screen[hidden], .whats-new-button[hidden], .update-video-player[hidden], .update-video-placeholder[hidden], #downloadUpdateVideo[hidden] { display: none !important; }
         .save-dot { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 14px rgba(251, 146, 60, .85); animation: save-pulse 1s ease-in-out infinite alternate; }
         .save-indicator.saved { border-color: #166534; background: rgba(10, 38, 27, .96); color: #bbf7d0; }
         .save-indicator.saved .save-dot { background: #4ade80; box-shadow: 0 0 12px rgba(74, 222, 128, .7); animation: none; }
@@ -296,19 +296,18 @@
         .whats-new-button { border-color:rgba(56,189,248,.36); background:rgba(8,47,73,.35); color:#bae6fd; }
         .whats-new-video-button { border:1px solid rgba(129,140,248,.4); background:linear-gradient(135deg,rgba(79,70,229,.36),rgba(14,116,144,.28)); color:#e0e7ff; }
         .whats-new-video-button:hover { border-color:#a5b4fc; filter:brightness(1.1); }
-        .tour-stage { position:relative; display:grid; min-height:310px; align-content:center; padding:clamp(24px,6vw,48px); overflow:hidden; border:1px solid rgba(125,211,252,.24); border-radius:22px; background:radial-gradient(circle at 82% 18%,rgba(129,140,248,.3),transparent 34%),radial-gradient(circle at 15% 92%,rgba(34,211,238,.18),transparent 35%),linear-gradient(145deg,#101d33,#0a1020); }
-        .tour-stage::after { content:""; position:absolute; inset:-60% auto -60% -30%; width:32%; transform:rotate(22deg); background:linear-gradient(90deg,transparent,rgba(186,230,253,.12),transparent); animation:tour-sweep 5s ease-in-out infinite; pointer-events:none; }
-        @keyframes tour-sweep { 0%,35% { left:-35%; } 75%,100% { left:120%; } }
-        .tour-kicker { color:#7dd3fc; font-size:.75rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
-        .tour-stage h2 { max-width:18ch; margin:12px 0 8px; font-size:clamp(1.8rem,5vw,2.8rem); letter-spacing:-.04em; }
-        .tour-stage p { max-width:55ch; color:#cbd5e1; line-height:1.6; }
-        .tour-progress { height:4px; margin-top:18px; overflow:hidden; border-radius:99px; background:#26364f; }
-        .tour-progress span { display:block; width:0; height:100%; background:linear-gradient(90deg,#22d3ee,#818cf8); transition:width .25s ease; }
-        .tour-controls { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; color:#94a3b8; font-size:.82rem; }
-        .tour-controls button { min-height:38px; padding:0 12px; border:1px solid #33445f; border-radius:10px; background:#172338; color:#e2e8f0; font:inherit; cursor:pointer; }
+        .update-video-frame { overflow:hidden; border:1px solid rgba(125,211,252,.28); border-radius:18px; background:#070d18; box-shadow:0 18px 50px rgba(0,0,0,.32); }
+        .update-video-player { display:block; width:100%; aspect-ratio:16/9; background:#070d18; }
+        .update-video-placeholder { display:grid; min-height:220px; place-content:center; padding:24px; text-align:center; color:#cbd5e1; background:radial-gradient(circle at 78% 20%,rgba(129,140,248,.25),transparent 35%),linear-gradient(145deg,#101d33,#0a1020); }
+        .update-video-placeholder strong { display:block; margin-bottom:8px; color:#e0f2fe; font-size:1.2rem; }
+        .update-video-status { min-height:1.4em; color:#aab8ca; font-size:.85rem; }
+        .update-video-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+        .update-video-actions button, .update-video-actions a { display:inline-flex; min-height:40px; align-items:center; justify-content:center; padding:0 13px; border:1px solid #33445f; border-radius:10px; background:#172338; color:#e2e8f0; font:inherit; font-size:.88rem; font-weight:700; text-decoration:none; cursor:pointer; }
+        .update-video-actions button:first-child { border-color:rgba(56,189,248,.4); background:linear-gradient(135deg,rgba(79,70,229,.36),rgba(14,116,144,.28)); }
+        .update-video-actions button:disabled { opacity:.6; cursor:progress; }
         .kg-credit { color:#91a0b5; font-size:.72rem; letter-spacing:.03em; }
         .chat-heading-actions { display:flex; align-items:center; gap:8px; }
-        @media (max-width:560px) { .welcome-feature-grid { grid-template-columns:1fr; } .entry-news-actions { display:grid; grid-template-columns:1fr 1fr; } .entry-news-actions button { padding:0 8px; font-size:.8rem; } .tour-stage { min-height:270px; } }
+        @media (max-width:560px) { .welcome-feature-grid { grid-template-columns:1fr; } .entry-news-actions { display:grid; grid-template-columns:1fr 1fr; } .entry-news-actions button { padding:0 8px; font-size:.8rem; } .update-video-actions { display:grid; grid-template-columns:1fr; } }
     </style>
 </head>
 <body data-theme="ocean">
@@ -344,7 +343,7 @@
         </aside>
         <div class="workspace-main">
         <div class="workspace-toolbar">
-                <span id="healthPill" class="health-pill" role="status"><span class="health-dot"></span><span id="healthText">Ready · v1.18.000</span></span>
+                <span id="healthPill" class="health-pill" role="status"><span class="health-dot"></span><span id="healthText">Ready · v1.19.000</span></span>
             <label class="persona-control" for="personaSelect"><span class="sr-only">Assistant persona</span><select id="personaSelect" aria-label="Assistant persona"><option value="default">Default Assistant</option><option value="jarvis">Jarvis · proactive assistant</option><option value="researcher">Researcher · deep web search</option><option value="coder">Strict Coder</option><option value="writer">Creative Writer</option><option value="summarizer">Summarizer</option></select></label>
             <button id="openSettingsButton" class="tool-button" type="button" aria-expanded="false">Controls</button>
             <button id="openCanvasButton" class="tool-button" type="button">Canvas</button>
@@ -353,7 +352,7 @@
         </div>
         <p class="subtitle" id="subtitle">Talk out loud or type a message to chat.</p>
         <p class="free-note" id="freeNote">Free to use · guest mode available</p>
-        <p class="ai-note" id="aiNote">Free on-device AI. The fast chat model downloads on first use; photo analysis downloads a separate model the first time. WebGPU is required. The AI searches the web for current information and detailed factual questions; simple questions and casual chat stay on-device. Search queries go to cl0q.com, with Wikipedia as backup; uploaded photos are analyzed on your device.</p>
+        <p class="ai-note" id="aiNote">Free on-device AI. The chat and photo models download on first use. WebGPU is required. The AI searches Google for current information and detailed factual questions; simple questions and casual chat stay on-device. Google receives search queries; photos stay on your device.</p>
         <p class="device-note" id="deviceNote">Works on phones, but runs best on a PC or laptop.</p>
         <section id="chatTimeout" class="chat-timeout" role="alert" aria-live="assertive" hidden>
             <div class="chat-timeout-copy">
@@ -426,7 +425,7 @@
                 </div>
                 <div id="composerMenu" class="composer-menu" role="listbox" aria-label="Shortcuts and mentions" hidden></div>
                 <div id="attachmentPreview" class="attachment-preview" hidden></div>
-                <p id="webSearchNote" class="web-search-note" hidden>When the AI searches, your question is sent to cl0q.com. Its results appear as source links.</p>
+                <p id="webSearchNote" class="web-search-note" hidden>When the AI searches, Google receives your search query. Results are used to write an answer and shown as source links.</p>
             </form>
         </section>
         <p class="hint" id="hint">I can help with weather in Greece, the time and date, calculations, jokes, and everyday questions.</p>
@@ -438,10 +437,12 @@
             <label class="drawer-field" for="temperatureControl">Style <span class="slider-labels"><span>Precise</span><span>Creative</span></span><input id="temperatureControl" type="range" min="20" max="90" value="55"></label>
             <section class="drawer-section"><h3>Tools</h3>
                 <label class="toggle-row"><span>Web search</span><input id="webSearchToggle" type="checkbox" checked></label>
+                <label class="drawer-field" for="googleSearchEngineId">Google search engine ID (cx)<input id="googleSearchEngineId" type="text" inputmode="url" autocomplete="off" placeholder="Paste your Google cx ID"></label>
+                <p id="googleSearchSetupStatus" class="feature-note">Create a Google Programmable Search Engine set to search the whole web, then paste its ID here. Saved only in this browser. <a href="https://programmablesearchengine.google.com/controlpanel/all" target="_blank" rel="noopener">Open Google setup</a></p>
                 <label class="toggle-row"><span>Image understanding</span><input id="imageUnderstandingToggle" type="checkbox" checked></label>
                 <label class="toggle-row"><span>Fact-check web answers (Detailed mode)</span><input id="verifyAnswersToggle" type="checkbox" checked></label>
                 <label class="toggle-row unavailable-toggle"><span>Code execution <small>Unavailable in this app</small></span><input type="checkbox" disabled></label>
-                <label class="toggle-row unavailable-toggle"><span>Image generation <small>Unavailable in this app</small></span><input type="checkbox" disabled></label>
+                <div class="toggle-row unavailable-toggle"><span>Image creation <small>Offline SVG illustrations in Explore; no photorealistic generator.</small></span><span>On device</span></div>
             </section>
             <section class="drawer-section"><h3>Long-term memory</h3><p class="memory-note">Saved only in this browser. Add non-sensitive preferences you want remembered.</p>
                 <div class="memory-entry"><input id="memoryInput" type="text" maxlength="180" placeholder="e.g. I prefer short answers"><button id="saveMemoryButton" class="tool-button" type="button">Save</button></div>
@@ -453,7 +454,7 @@
             <div class="drawer-heading"><h2>Canvas</h2><button id="closeCanvasButton" class="tool-button" type="button" aria-label="Close canvas">×</button></div>
             <p class="memory-note">Edit a draft, select a passage, then ask for a focused rewrite.</p>
             <textarea id="artifactEditor" class="artifact-editor" spellcheck="false" aria-label="Canvas editor"></textarea>
-            <div class="artifact-actions"><button id="refineArtifactButton" class="tool-button" type="button">Rewrite selection</button><button id="previewArtifactButton" class="tool-button" type="button">Preview SVG</button><button id="copyArtifactButton" class="tool-button" type="button">Copy</button></div>
+            <div class="artifact-actions"><button id="refineArtifactButton" class="tool-button" type="button">Rewrite selection</button><button id="previewArtifactButton" class="tool-button" type="button">Preview SVG</button><button id="downloadArtifactButton" class="tool-button" type="button">Download SVG</button><button id="copyArtifactButton" class="tool-button" type="button">Copy</button></div>
             <div class="memory-entry"><input id="artifactInstruction" type="text" placeholder="How should I revise it?"><button id="applyArtifactButton" class="tool-button" type="button">Apply</button></div>
             <iframe id="artifactPreview" class="artifact-preview" title="Sandboxed SVG preview" sandbox="" hidden></iframe>
         </aside>
@@ -464,9 +465,10 @@
             <span id="saveStatusText" class="save-label">Saving… please don’t close the app.</span>
         </div>
         <dialog id="whatsNewDialog" class="whats-new-dialog" aria-labelledby="what's new log">
-            <p class="update-badge">NEW IN VERSION 1.18.000</p>
-            <h2 id="whatsNewTitle">What’s new in version 1.18.000</h2>
-            <p>A cleaner welcome screen, a guided update tour, and easier ways to find the tools you use most.</p>
+            <p class="update-badge">NEW IN VERSION 1.19.000</p>
+            <h2 id="whatsNewTitle">What’s new in version 1.19.000</h2>
+            <p>Our biggest update yet adds clearer on-device photo tools, downloadable illustrations, and a real update video you can play or save.</p>
+            <button id="closeWhatsNewButton" class="dialog-close" type="button">Continue to chat</button>
             <p id="newsAdminNote" class="news-admin-note" hidden>Owner controls are enabled. Deletions are saved only in this browser; restore them here any time.</p>
             <button id="restoreNewsButton" class="restore-news-button" type="button" hidden>Restore deleted news entries</button>
             <ul>
@@ -481,7 +483,11 @@
                 <li data-news-id="1.17-tasks">Keep a local task list and hear a daily brief without connecting accounts.</li>
                 <li data-news-id="1.17-visual">Use camera photos, create SVG illustrations with the on-device model, and preview them in a sandboxed Canvas.</li>
                 <li data-news-id="1.17-study">Use /quiz and /flashcards for study practice, or listen to a spoken overview of recent answers.</li>
-                <li data-news-id="1.18-home">The welcome screen now groups the main choices clearly and has a watchable animated update tour.</li>
+                <li data-news-id="1.19-video">Watch or download a real video made in your browser, ending with a KG Corporation project-credit ad.</li>
+                <li data-news-id="1.19-visual">Create and export SVG illustrations with the on-device model. It makes vector art, not photorealistic pictures; the first model load needs internet.</li>
+                <li data-news-id="1.19-photo">Attach a photo to ask the on-device vision model about its contents. Photo analysis needs a compatible WebGPU device and an initial model download.</li>
+                <li data-news-id="1.19-sync">Google account sync is temporarily unavailable; chats continue to save in this browser.</li>
+                <li data-news-id="1.18-home">The welcome screen now groups the main choices clearly and has a guided update tour.</li>
                 <li data-news-id="1.18-brand">The testing label has been removed and the footer now includes a KG Corporation project credit.</li>
                 <li data-news-id="1.13-web-search">The AI searches the web for current information and detailed factual questions, and includes source links with answers.</li>
                 <li data-news-id="1.13-fallback">If cl0q.com does not respond, Wikipedia is tried as a backup source.</li>
@@ -521,13 +527,17 @@
                 </ul>
             </details>
             <p>You can reopen this update log from the entry screen any time.</p>
-            <button id="closeWhatsNewButton" class="dialog-close" type="button">Close</button>
         </dialog>
-        <dialog id="whatsNewVideoDialog" class="whats-new-dialog" aria-labelledby="tourHeading">
-            <p class="update-badge">VOICECOMMAND · VERSION 1.18.000</p>
-            <div class="tour-stage"><span class="tour-kicker">A quick look around</span><h2 id="tourHeading">A clearer start.</h2><p id="tourCopy" aria-live="polite">Meet a calmer home screen built to help you get started quickly.</p><div class="tour-progress" aria-hidden="true"><span id="tourProgressBar"></span></div></div>
-            <div class="tour-controls"><span id="tourCounter">Scene 1 of 4</span><div><button id="tourPauseButton" type="button">Pause</button> <button id="tourNextButton" type="button">Next →</button></div></div>
-            <div class="dialog-actions"><button id="closeWhatsNewVideoButton" class="dialog-close" type="button">Close tour</button></div>
+        <dialog id="whatsNewVideoDialog" class="whats-new-dialog" aria-labelledby="updateVideoTitle">
+            <p class="update-badge">VOICECOMMAND · VERSION 1.19.000</p>
+            <h2 id="updateVideoTitle">VoiceCommand update video</h2>
+            <p class="feature-note">A short, silent video is created in this browser. The final scene is a KG Corporation ad.</p>
+            <div class="update-video-frame">
+                <div id="updateVideoPlaceholder" class="update-video-placeholder"><strong>Making your update video…</strong><span>This takes a few seconds. No camera or microphone is used.</span></div>
+                <video id="updateVideoPlayer" class="update-video-player" controls playsinline muted hidden aria-label="VoiceCommand update video"></video>
+            </div>
+            <p id="updateVideoStatus" class="update-video-status" role="status" aria-live="polite">The video will be recorded on this device when you open this window.</p>
+            <div class="update-video-actions"><button id="generateUpdateVideoButton" type="button">Create video</button><a id="downloadUpdateVideo" href="#" download="voicecommand-update.webm" hidden>Download video</a><button id="closeWhatsNewVideoButton" type="button">Close</button></div>
         </dialog>
         <dialog id="deleteHistoryDialog" class="delete-history-dialog" aria-labelledby="deleteHistoryTitle" aria-describedby="deleteHistoryDescription">
             <div class="delete-dialog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></div>
@@ -552,7 +562,7 @@
                 <button class="power-card" type="button" data-power-action="gems"><strong>✨ Custom Gems</strong><span>Build saved assistants with your own instructions.</span></button>
                 <button class="power-card" type="button" data-power-action="tasks"><strong>✓ Tasks & daily brief</strong><span>Plan work and get a spoken summary of what’s next.</span></button>
                 <button class="power-card" type="button" data-power-action="camera"><strong>📷 Camera vision</strong><span>Capture a photo and ask the on-device vision model about it.</span></button>
-                <button class="power-card" type="button" data-power-action="visual"><strong>🎨 Create a visual</strong><span>Ask the local model for a vector illustration and preview it safely.</span></button>
+                <button class="power-card" type="button" data-power-action="visual"><strong>🎨 Offline picture creator</strong><span>Make and download a vector illustration with the on-device model. The first model load needs internet; no image service receives your prompt.</span></button>
                 <button class="power-card" type="button" data-power-action="study"><strong>📚 Study coach</strong><span>Generate a practice quiz or flashcards about any topic.</span></button>
                 <button class="power-card" type="button" data-power-action="audio"><strong>🔊 Audio overview</strong><span>Listen to a spoken recap of recent assistant replies.</span></button>
             </div>
@@ -575,7 +585,7 @@
             <div class="dialog-actions"><button id="closeTasksDialogButton" class="secondary-button" type="button">Close</button></div>
         </dialog>
     </main>
-        <footer class="page-footer"><strong>Current version: 1.18.000</strong> · Free to use · Made by Konstantinos Gramma. · <span class="kg-credit">KG Corporation · project credit</span></footer>
+        <footer class="page-footer"><strong>Current version: 1.19.000</strong> · Free to use · Made by Konstantinos Gramma. · <span class="kg-credit">KG Corporation · project credit</span></footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -589,6 +599,11 @@
         const whatsNewButton = document.getElementById('whatsNewButton');
         const whatsNewVideoButton = document.getElementById('whatsNewVideoButton');
         const whatsNewVideoDialog = document.getElementById('whatsNewVideoDialog');
+        const updateVideoPlayer = document.getElementById('updateVideoPlayer');
+        const updateVideoPlaceholder = document.getElementById('updateVideoPlaceholder');
+        const updateVideoStatus = document.getElementById('updateVideoStatus');
+        const generateUpdateVideoButton = document.getElementById('generateUpdateVideoButton');
+        const downloadUpdateVideo = document.getElementById('downloadUpdateVideo');
         const whatsNewDialog = document.getElementById('whatsNewDialog');
         const closeWhatsNewButton = document.getElementById('closeWhatsNewButton');
         const newsAdminNote = document.getElementById('newsAdminNote');
@@ -625,6 +640,8 @@
         const cameraInput = document.getElementById('cameraInput');
         const photoButton = document.getElementById('photoButton');
         const webSearchNote = document.getElementById('webSearchNote');
+        const googleSearchEngineId = document.getElementById('googleSearchEngineId');
+        const googleSearchSetupStatus = document.getElementById('googleSearchSetupStatus');
         const photoPreview = document.getElementById('photoPreview');
         const photoPreviewImage = document.getElementById('photoPreviewImage');
         const photoFileName = document.getElementById('photoFileName');
@@ -669,6 +686,7 @@
         const audioOverviewButton = document.getElementById('audioOverviewButton');
         const artifactPreview = document.getElementById('artifactPreview');
         const previewArtifactButton = document.getElementById('previewArtifactButton');
+        const downloadArtifactButton = document.getElementById('downloadArtifactButton');
         const closeCanvasButton = document.getElementById('closeCanvasButton');
         const newChatButton = document.getElementById('newChatButton');
         const createFolderButton = document.getElementById('createFolderButton');
@@ -751,7 +769,7 @@
         const MEMORY_KEY = 'voicecommand-long-term-memory-v1';
         const WORKSPACE_FILES_KEY = 'voicecommand-workspace-files-v1';
         const TOOL_SETTINGS_KEY = 'voicecommand-tool-settings-v1';
-        const APP_VERSION = '1.18.000';
+        const APP_VERSION = '1.19.000';
         const GEMS_KEY = 'voicecommand-custom-gems-v1';
         const TASKS_KEY = 'voicecommand-local-tasks-v1';
         let customGems = [];
@@ -846,10 +864,10 @@
         COPY['hi-IN'].backgrounds = ['मिडनाइट', 'समुद्र', 'ऑरोरा', 'सूर्यास्त', 'जंगल', 'रोज़', 'स्लेट', 'कॉस्मिक'];
         COPY['ru-RU'].backgroundLabel = 'Фон';
         COPY['ru-RU'].backgrounds = ['Полночь', 'Океан', 'Аврора', 'Закат', 'Лес', 'Розовый', 'Графит', 'Космос'];
-        COPY['en-US'].aiNote = 'Free on-device AI. The chat and photo models download the first time. WebGPU is required. The AI searches the web for current information and detailed factual questions; simple questions and casual chat stay on-device. Search queries go to cl0q.com, with Wikipedia as backup; uploaded photos are analyzed on your device.';
-        COPY['el-GR'].aiNote = 'Δωρεάν AI στη συσκευή σου. Τα μοντέλα συνομιλίας και φωτογραφιών κατεβαίνουν την πρώτη φορά. Απαιτείται WebGPU. Η AI αναζητά στον ιστό για πρόσφατες πληροφορίες και σύνθετες ερωτήσεις· οι απλές ερωτήσεις και η καθημερινή συνομιλία μένουν στη συσκευή. Τα ερωτήματα αναζήτησης στέλνονται στο cl0q.com, με εφεδρική αναζήτηση στη Wikipedia· οι φωτογραφίες αναλύονται στη συσκευή σου.';
-        COPY['hi-IN'].aiNote = 'मुफ़्त ऑन-डिवाइस AI। चैट और फ़ोटो मॉडल पहली बार डाउनलोड होते हैं। WebGPU ज़रूरी है। AI ताज़ा जानकारी और विस्तृत तथ्यात्मक सवालों के लिए वेब खोजता है; आसान सवाल और सामान्य बातचीत डिवाइस पर रहती है। खोज cl0q.com को भेजी जाती है, और ज़रूरत पड़ने पर Wikipedia का उपयोग होता है। फ़ोटो आपके डिवाइस पर विश्लेषित होती हैं।';
-        COPY['ru-RU'].aiNote = 'Бесплатный ИИ на устройстве. Модели чата и фото загружаются при первом использовании. Нужен WebGPU. ИИ ищет в интернете актуальную информацию и ответы на подробные фактические вопросы; простые вопросы и обычный разговор остаются на устройстве. Поисковые запросы отправляются на cl0q.com, а при необходимости используется Wikipedia. Фотографии анализируются на устройстве.';
+        COPY['en-US'].aiNote = 'Free on-device AI. The chat and photo models download the first time. WebGPU is required. The AI searches Google for current information and detailed factual questions; simple questions and casual chat stay on-device. Google receives search queries; uploaded photos stay on your device.';
+        COPY['el-GR'].aiNote = 'Δωρεάν AI στη συσκευή σου. Τα μοντέλα συνομιλίας και φωτογραφιών κατεβαίνουν την πρώτη φορά. Απαιτείται WebGPU. Η AI αναζητά στο Google για πρόσφατες πληροφορίες και σύνθετες ερωτήσεις· οι απλές ερωτήσεις και η καθημερινή συνομιλία μένουν στη συσκευή. Το Google λαμβάνει τα ερωτήματα αναζήτησης· οι φωτογραφίες μένουν στη συσκευή σου.';
+        COPY['hi-IN'].aiNote = 'मुफ़्त ऑन-डिवाइस AI। चैट और फ़ोटो मॉडल पहली बार डाउनलोड होते हैं। WebGPU ज़रूरी है। AI ताज़ा जानकारी और विस्तृत तथ्यों के लिए Google पर खोजता है; आसान सवाल और सामान्य बातचीत डिवाइस पर रहती है। खोज प्रश्न Google को भेजे जाते हैं; फ़ोटो आपके डिवाइस पर रहती हैं।';
+        COPY['ru-RU'].aiNote = 'Бесплатный ИИ на устройстве. Модели чата и фото загружаются при первом использовании. Нужен WebGPU. ИИ ищет в Google актуальную информацию и подробные факты; простые вопросы и обычный разговор остаются на устройстве. Поисковые запросы отправляются в Google; фотографии остаются на устройстве.';
         COPY['en-US'].photoLabel = 'Photo';
         COPY['en-US'].removePhoto = 'Remove photo';
         COPY['en-US'].photoPrompt = 'Describe what is shown in this photo. Point out the main objects, scene, and any readable text.';
@@ -1006,10 +1024,10 @@
         };
         function newUiCopy() { return NEW_UI_COPY[languageSelect.value] || NEW_UI_COPY['en-US']; }
         const WEB_SEARCH_COPY = {
-            'en-US': { note: 'The AI searches for current information and detailed factual questions. Simple questions and casual chat stay on-device. Search queries go to cl0q.com, then Wikipedia if needed. Uploaded photos stay on your device.', searching: 'Searching the web…', noResults: 'I could not find matching pages. Try a different question.', failed: 'The search services did not respond. Your internet may be fine; they could be busy or rate-limiting requests. Try again shortly.', sources: 'Sources' },
-            'el-GR': { note: 'Η AI αναζητά πρόσφατες πληροφορίες και απαντήσεις σε σύνθετες ερωτήσεις. Οι απλές ερωτήσεις και η καθημερινή συνομιλία μένουν στη συσκευή. Τα ερωτήματα στέλνονται στο cl0q.com και, αν χρειαστεί, στη Wikipedia. Οι φωτογραφίες μένουν στη συσκευή σου.', searching: 'Αναζήτηση στον ιστό…', noResults: 'Δεν βρήκα σχετικές σελίδες. Δοκίμασε άλλη ερώτηση.', failed: 'Οι υπηρεσίες αναζήτησης δεν απάντησαν. Η σύνδεσή σου μπορεί να είναι κανονική· οι υπηρεσίες ίσως είναι απασχολημένες ή περιορίζουν τα αιτήματα. Δοκίμασε ξανά σύντομα.', sources: 'Πηγές' },
-            'hi-IN': { note: 'AI ताज़ा जानकारी और विस्तृत तथ्यात्मक सवालों के लिए वेब खोजता है। आसान सवाल और सामान्य बातचीत डिवाइस पर रहती है। खोज cl0q.com और ज़रूरत पड़ने पर Wikipedia को भेजी जाती है। फ़ोटो आपके डिवाइस पर रहती हैं।', searching: 'वेब पर खोज रहे हैं…', noResults: 'मिलते-जुलते पेज नहीं मिले। दूसरा सवाल आज़माएँ।', failed: 'खोज सेवाओं ने जवाब नहीं दिया। आपका इंटरनेट ठीक हो सकता है; सेवाएँ व्यस्त हो सकती हैं या अनुरोध सीमित कर सकती हैं। थोड़ी देर बाद फिर कोशिश करें।', sources: 'स्रोत' },
-            'ru-RU': { note: 'ИИ ищет актуальную информацию и ответы на подробные фактические вопросы. Простые вопросы и обычный разговор остаются на устройстве. Запросы отправляются на cl0q.com, а при необходимости — в Wikipedia. Фотографии остаются на устройстве.', searching: 'Ищу в интернете…', noResults: 'Подходящих страниц не найдено. Попробуйте задать вопрос иначе.', failed: 'Поисковые сервисы не ответили. Интернет может работать нормально: сервисы могут быть заняты или ограничивать запросы. Попробуйте позже.', sources: 'Источники' }
+            'en-US': { note: 'The AI searches Google for current information and detailed factual questions. Simple questions and casual chat stay on-device. Search queries go to Google; photos stay on your device.', searching: 'Searching Google…', noResults: 'I could not find matching pages. Try a different question.', failed: 'Google Search did not respond. Check the Google engine ID in Controls and try again.', sources: 'Sources' },
+            'el-GR': { note: 'Η AI αναζητά στο Google για πρόσφατες πληροφορίες και σύνθετες ερωτήσεις. Οι απλές ερωτήσεις και η καθημερινή συνομιλία μένουν στη συσκευή. Το Google λαμβάνει τα ερωτήματα αναζήτησης· οι φωτογραφίες μένουν στη συσκευή σου.', searching: 'Αναζήτηση στο Google…', noResults: 'Δεν βρήκα σχετικές σελίδες. Δοκίμασε άλλη ερώτηση.', failed: 'Η Αναζήτηση Google δεν απάντησε. Έλεγξε το αναγνωριστικό μηχανής Google στις Ρυθμίσεις και δοκίμασε ξανά.', sources: 'Πηγές' },
+            'hi-IN': { note: 'AI ताज़ा जानकारी और विस्तृत तथ्यात्मक सवालों के लिए Google पर खोजता है। आसान सवाल और सामान्य बातचीत डिवाइस पर रहती है। खोज Google को भेजी जाती है; फ़ोटो आपके डिवाइस पर रहती हैं।', searching: 'Google पर खोज रहे हैं…', noResults: 'मिलते-जुलते पेज नहीं मिले। दूसरा सवाल आज़माएँ।', failed: 'Google Search ने जवाब नहीं दिया। Controls में Google engine ID जाँचें और फिर कोशिश करें।', sources: 'स्रोत' },
+            'ru-RU': { note: 'ИИ ищет в Google актуальную информацию и подробные факты. Простые вопросы и обычный разговор остаются на устройстве. Запросы отправляются в Google; фотографии остаются на устройстве.', searching: 'Ищу в Google…', noResults: 'Подходящих страниц не найдено. Попробуйте задать вопрос иначе.', failed: 'Google Search не ответил. Проверьте ID поисковой системы Google в настройках и повторите попытку.', sources: 'Источники' }
         };
         function webSearchCopy() { return WEB_SEARCH_COPY[languageSelect.value] || WEB_SEARCH_COPY['en-US']; }
         function copy() { return COPY[languageSelect.value] || COPY['en-US']; }
@@ -1156,34 +1174,127 @@
             if (typeof whatsNewDialog.showModal === 'function') whatsNewDialog.showModal();
             else whatsNewDialog.setAttribute('open', '');
         });
-        const updateTourScenes = [
-            { title: 'A clearer start.', copy: 'Meet a calmer home screen built to help you get started quickly.' },
-            { title: 'Find your tools.', copy: 'Open Explore for custom Gems, tasks, camera vision, study prompts, and creative tools.' },
-            { title: 'Get answers your way.', copy: 'Chat, research with sources, and listen to replies in English or Greek.' },
-            { title: 'Keep everything together.', copy: 'Organize chats and files in workspaces, then continue with Canvas and saved memory.' }
+        const updateVideoScenes = [
+            { label: 'VOICECOMMAND', title: 'A clearer start', copy: 'A calmer space for chats, projects, and ideas.', art: 'home' },
+            { label: 'ON-DEVICE VISION', title: 'Ask about a photo', copy: 'Attach an image and ask what is in it. Analysis stays on your device.', art: 'photo' },
+            { label: 'OFFLINE ART', title: 'Create a vector illustration', copy: 'Describe an idea, preview the SVG, then save it to your laptop.', art: 'art' },
+            { label: 'RESEARCH & VOICE', title: 'Answers in your language', copy: 'Research with sources, then listen in English or Greek.', art: 'research' },
+            { label: 'ADVERTISEMENT', title: 'KG CORPORATION', copy: 'Creative ideas. Built with care.', art: 'brand' }
         ];
-        let updateTourIndex = 0, updateTourTimer = 0;
-        function renderUpdateTourScene() {
-            const scene = updateTourScenes[updateTourIndex];
-            document.getElementById('tourHeading').textContent = scene.title;
-            document.getElementById('tourCopy').textContent = scene.copy;
-            document.getElementById('tourCounter').textContent = 'Scene ' + (updateTourIndex + 1) + ' of ' + updateTourScenes.length;
-            document.getElementById('tourProgressBar').style.width = ((updateTourIndex + 1) / updateTourScenes.length * 100) + '%';
+        let updateVideoObjectUrl = '';
+        function roundVideoRect(context, x, y, width, height, radius, fill) {
+            context.beginPath(); context.roundRect(x, y, width, height, radius); context.fillStyle = fill; context.fill();
         }
-        function advanceUpdateTour() { updateTourIndex = (updateTourIndex + 1) % updateTourScenes.length; renderUpdateTourScene(); }
-        function startUpdateTour() { clearInterval(updateTourTimer); updateTourTimer = window.setInterval(advanceUpdateTour, 4800); }
-        whatsNewVideoButton.addEventListener('click', () => {
-            updateTourIndex = 0; renderUpdateTourScene();
+        function drawUpdateVideoFrame(context, elapsed) {
+            const sceneDuration = 3800;
+            const sceneIndex = Math.min(updateVideoScenes.length - 1, Math.floor(elapsed / sceneDuration));
+            const scene = updateVideoScenes[sceneIndex];
+            const sceneTime = Math.max(0, Math.min(1, (elapsed - sceneIndex * sceneDuration) / sceneDuration));
+            const ease = 1 - Math.pow(1 - Math.min(1, sceneTime * 2.2), 3);
+            const shift = (1 - ease) * 34;
+            const gradient = context.createLinearGradient(0, 0, 1280, 720);
+            gradient.addColorStop(0, scene.art === 'brand' ? '#17102c' : '#091426');
+            gradient.addColorStop(0.58, scene.art === 'brand' ? '#21134a' : '#10213b');
+            gradient.addColorStop(1, '#07101e');
+            context.fillStyle = gradient; context.fillRect(0, 0, 1280, 720);
+            context.globalAlpha = 0.18;
+            for (let i = 0; i < 9; i++) {
+                context.beginPath(); context.arc(870 + (i * 97) % 460, 75 + (i * 137) % 580, 40 + (i * 17) % 110, 0, Math.PI * 2);
+                context.fillStyle = i % 2 ? '#22d3ee' : '#818cf8'; context.fill();
+            }
+            context.globalAlpha = 1;
+            context.fillStyle = '#9fb5d0'; context.font = '700 19px Segoe UI, sans-serif'; context.fillText('VOICECOMMAND  ·  VERSION 1.19.000', 84, 70);
+            context.fillStyle = scene.art === 'brand' ? '#fbbf24' : '#67e8f9'; context.font = '800 18px Segoe UI, sans-serif'; context.letterSpacing = '3px'; context.fillText(scene.label, 86 + shift, 210); context.letterSpacing = '0px';
+            context.fillStyle = '#f4f8ff'; context.font = scene.art === 'brand' ? '800 57px Segoe UI, sans-serif' : '800 53px Segoe UI, sans-serif'; context.fillText(scene.title, 82 + shift, 292);
+            context.fillStyle = '#c3d0e2'; context.font = '400 26px Segoe UI, sans-serif'; context.fillText(scene.copy, 86 + shift, 346, 635);
+            roundVideoRect(context, 82, 390, 196, 4, 2, '#334155');
+            roundVideoRect(context, 82, 390, 196 * Math.max(0.08, sceneTime), 4, 2, scene.art === 'brand' ? '#fbbf24' : '#22d3ee');
+            roundVideoRect(context, 790, 128, 396, 470, 28, 'rgba(5,12,24,.76)');
+            context.strokeStyle = 'rgba(148,190,255,.25)'; context.lineWidth = 2; context.strokeRect(791, 129, 394, 468);
+            if (scene.art === 'home') {
+                roundVideoRect(context, 835, 178, 306, 74, 16, '#172943'); roundVideoRect(context, 835, 272, 230, 72, 16, '#13253e'); roundVideoRect(context, 835, 364, 272, 72, 16, '#172943');
+                context.fillStyle = '#7dd3fc'; context.font = '700 22px Segoe UI, sans-serif'; context.fillText('Your workspace', 859, 220); context.fillStyle = '#e2e8f0'; context.font = '600 19px Segoe UI, sans-serif'; context.fillText('Research · Create · Organize', 859, 314); context.fillText('A home for your next idea', 859, 407);
+            } else if (scene.art === 'photo') {
+                const photoGradient = context.createLinearGradient(834, 186, 1147, 507); photoGradient.addColorStop(0, '#0e7490'); photoGradient.addColorStop(1, '#312e81'); roundVideoRect(context, 830, 170, 316, 330, 18, photoGradient);
+                context.beginPath(); context.arc(1068, 244, 39, 0, Math.PI * 2); context.fillStyle = '#fde68a'; context.fill();
+                context.beginPath(); context.moveTo(848, 456); context.lineTo(944, 330); context.lineTo(1001, 396); context.lineTo(1064, 298); context.lineTo(1132, 456); context.closePath(); context.fillStyle = '#34d399'; context.fill();
+                roundVideoRect(context, 862, 520, 251, 42, 12, '#16314d'); context.fillStyle = '#cffafe'; context.font = '600 17px Segoe UI, sans-serif'; context.fillText('Describe this photo…', 884, 547);
+            } else if (scene.art === 'art') {
+                const artGradient = context.createLinearGradient(835, 170, 1145, 550); artGradient.addColorStop(0, '#3730a3'); artGradient.addColorStop(1, '#0e7490'); roundVideoRect(context, 830, 166, 316, 386, 20, artGradient);
+                context.beginPath(); context.arc(1049, 266, 56, 0, Math.PI * 2); context.fillStyle = '#fbbf24'; context.fill();
+                context.beginPath(); context.moveTo(848, 500); context.lineTo(960, 354); context.lineTo(1017, 421); context.lineTo(1083, 322); context.lineTo(1130, 500); context.closePath(); context.fillStyle = '#67e8f9'; context.fill();
+                context.fillStyle = '#e0e7ff'; context.font = '700 16px Segoe UI, sans-serif'; context.fillText('SVG  ·  PREVIEW  ·  SAVE', 877, 530);
+            } else if (scene.art === 'research') {
+                for (let i = 0; i < 3; i++) { roundVideoRect(context, 833, 176 + i * 112, 310, 88, 16, i === 1 ? '#1b2b48' : '#14243b'); context.fillStyle = i === 1 ? '#a5b4fc' : '#67e8f9'; context.beginPath(); context.arc(867, 220 + i * 112, 12, 0, Math.PI * 2); context.fill(); context.fillStyle = '#d9e5f3'; context.font = '600 17px Segoe UI, sans-serif'; context.fillText(['Sources checked', 'English · Ελληνικά', 'Read answers aloud'][i], 894, 226 + i * 112); }
+            } else {
+                context.beginPath(); context.arc(988, 350, 115, 0, Math.PI * 2); context.fillStyle = 'rgba(251,191,36,.12)'; context.fill(); context.strokeStyle = '#fbbf24'; context.lineWidth = 3; context.stroke();
+                context.fillStyle = '#fbbf24'; context.font = '800 50px Segoe UI, sans-serif'; context.textAlign = 'center'; context.fillText('KG', 988, 367); context.textAlign = 'left';
+                context.fillStyle = '#f8fafc'; context.font = '800 28px Segoe UI, sans-serif'; context.textAlign = 'center'; context.fillText('KG CORPORATION', 988, 520); context.fillStyle = '#cbd5e1'; context.font = '400 18px Segoe UI, sans-serif'; context.fillText('PROJECT CREDIT', 988, 552); context.textAlign = 'left';
+            }
+            if (scene.art === 'brand') { context.fillStyle = '#fbbf24'; context.font = '800 16px Segoe UI, sans-serif'; context.letterSpacing = '3px'; context.fillText('ADVERTISEMENT', 84, 655); context.letterSpacing = '0px'; }
+            context.fillStyle = 'rgba(226,232,240,.62)'; context.font = '500 16px Segoe UI, sans-serif'; context.fillText((sceneIndex + 1) + ' / ' + updateVideoScenes.length, 1112, 665);
+        }
+        function createUpdateVideo() {
+            if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) {
+                updateVideoStatus.textContent = 'This browser cannot record the video. Open the page in a recent Chrome or Edge browser and try again.';
+                return;
+            }
+            generateUpdateVideoButton.disabled = true;
+            generateUpdateVideoButton.textContent = 'Recording…';
+            downloadUpdateVideo.hidden = true;
+            updateVideoPlayer.hidden = true;
+            updateVideoPlayer.removeAttribute('src');
+            updateVideoPlaceholder.hidden = false;
+            updateVideoStatus.textContent = 'Recording five animated scenes on this device, including the KG Corporation ad…';
+            const canvas = document.createElement('canvas'); canvas.width = 1280; canvas.height = 720; canvas.style.cssText = 'position:fixed;left:-2000px;top:0;width:1280px;height:720px;'; document.body.appendChild(canvas);
+            const context = canvas.getContext('2d');
+            if (!context) { canvas.remove(); generateUpdateVideoButton.disabled = false; generateUpdateVideoButton.textContent = 'Create video again'; updateVideoStatus.textContent = 'The video canvas could not start in this browser.'; return; }
+            drawUpdateVideoFrame(context, 0);
+            const stream = canvas.captureStream(24);
+            const types = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+            const mimeType = types.find(type => MediaRecorder.isTypeSupported(type)) || '';
+            const recorderOptions = mimeType ? { mimeType, videoBitsPerSecond: 2200000 } : undefined;
+            let recorder;
+            try { recorder = new MediaRecorder(stream, recorderOptions); }
+            catch (error) { stream.getTracks().forEach(track => track.stop()); canvas.remove(); generateUpdateVideoButton.disabled = false; generateUpdateVideoButton.textContent = 'Create video again'; updateVideoStatus.textContent = 'This browser could not start its video recorder.'; return; }
+            const chunks = [];
+            recorder.ondataavailable = event => { if (event.data && event.data.size) chunks.push(event.data); };
+            recorder.onerror = () => { updateVideoStatus.textContent = 'The browser stopped recording. Please try creating the video again.'; };
+            recorder.onstop = () => {
+                stream.getTracks().forEach(track => track.stop()); canvas.remove();
+                const blob = new Blob(chunks, { type: recorder.mimeType || mimeType || 'video/webm' });
+                generateUpdateVideoButton.disabled = false; generateUpdateVideoButton.textContent = 'Create video again';
+                if (!blob.size) { updateVideoStatus.textContent = 'No video data was recorded. Please try again in Chrome or Edge.'; return; }
+                if (updateVideoObjectUrl) URL.revokeObjectURL(updateVideoObjectUrl);
+                updateVideoObjectUrl = URL.createObjectURL(blob);
+                const extension = blob.type.includes('mp4') ? 'mp4' : 'webm';
+                updateVideoPlayer.src = updateVideoObjectUrl; updateVideoPlayer.hidden = false; updateVideoPlaceholder.hidden = true;
+                downloadUpdateVideo.href = updateVideoObjectUrl; downloadUpdateVideo.download = 'voicecommand-update.' + extension; downloadUpdateVideo.textContent = 'Download video (.' + extension + ')'; downloadUpdateVideo.hidden = false;
+                updateVideoStatus.textContent = 'Your video is ready to play or download. It is silent and includes the KG Corporation ad scene.';
+                updateVideoPlayer.currentTime = 0; updateVideoPlayer.play().catch(() => { updateVideoStatus.textContent = 'Your video is ready. Press Play, or download it to your laptop.'; });
+            };
+            const startedAt = performance.now(); let lastFrameAt = 0; const duration = 19000;
+            try { recorder.start(250); }
+            catch (error) { stream.getTracks().forEach(track => track.stop()); canvas.remove(); generateUpdateVideoButton.disabled = false; generateUpdateVideoButton.textContent = 'Create video again'; updateVideoStatus.textContent = 'The browser could not start recording. Please try again.'; return; }
+            const renderFrame = now => {
+                const elapsed = Math.min(duration, now - startedAt);
+                if (now - lastFrameAt >= 1000 / 24) { drawUpdateVideoFrame(context, elapsed); lastFrameAt = now; }
+                const progress = Math.min(100, Math.floor(elapsed / duration * 100));
+                const scene = Math.min(updateVideoScenes.length, Math.floor(elapsed / 3800) + 1);
+                updateVideoStatus.textContent = 'Recording scene ' + scene + ' of ' + updateVideoScenes.length + '… ' + progress + '%';
+                if (elapsed >= duration) { drawUpdateVideoFrame(context, duration); recorder.stop(); return; }
+                requestAnimationFrame(renderFrame);
+            };
+            requestAnimationFrame(renderFrame);
+        }
+        function openUpdateVideo() {
             if (typeof whatsNewVideoDialog.showModal === 'function') whatsNewVideoDialog.showModal(); else whatsNewVideoDialog.setAttribute('open', '');
-            document.getElementById('tourPauseButton').textContent = 'Pause'; startUpdateTour();
-        });
-        document.getElementById('tourNextButton').addEventListener('click', advanceUpdateTour);
-        document.getElementById('tourPauseButton').addEventListener('click', event => {
-            if (updateTourTimer) { clearInterval(updateTourTimer); updateTourTimer = 0; event.currentTarget.textContent = 'Resume'; }
-            else { startUpdateTour(); event.currentTarget.textContent = 'Pause'; }
-        });
-        document.getElementById('closeWhatsNewVideoButton').addEventListener('click', () => { clearInterval(updateTourTimer); updateTourTimer = 0; if (typeof whatsNewVideoDialog.close === 'function') whatsNewVideoDialog.close(); else whatsNewVideoDialog.removeAttribute('open'); });
-        whatsNewVideoDialog.addEventListener('close', () => { clearInterval(updateTourTimer); updateTourTimer = 0; });
+            if (updateVideoObjectUrl) { updateVideoPlayer.currentTime = 0; updateVideoPlayer.play().catch(() => {}); }
+            else createUpdateVideo();
+        }
+        whatsNewVideoButton.addEventListener('click', openUpdateVideo);
+        generateUpdateVideoButton.addEventListener('click', createUpdateVideo);
+        document.getElementById('closeWhatsNewVideoButton').addEventListener('click', () => { if (typeof whatsNewVideoDialog.close === 'function') whatsNewVideoDialog.close(); else whatsNewVideoDialog.removeAttribute('open'); });
         closeWhatsNewButton.addEventListener('click', () => {
             if (typeof whatsNewDialog.close === 'function') whatsNewDialog.close();
             else whatsNewDialog.removeAttribute('open');
@@ -1761,6 +1872,7 @@
             let settings = {};
             try { settings = JSON.parse(localStorage.getItem(TOOL_SETTINGS_KEY) || '{}') || {}; } catch (error) { settings = {}; }
             webSearchToggle.checked = settings.webSearch !== false;
+            googleSearchEngineId.value = String(settings.googleSearchEngineId || '').slice(0, 180);
             imageUnderstandingToggle.checked = settings.imageUnderstanding !== false;
             verifyAnswersToggle.checked = settings.verifyAnswers !== false;
             modelProfileSelect.value = settings.profile === 'deep' ? 'deep' : 'fast';
@@ -1773,7 +1885,8 @@
             try {
                 localStorage.setItem(TOOL_SETTINGS_KEY, JSON.stringify({
                     webSearch: webSearchToggle.checked, imageUnderstanding: imageUnderstandingToggle.checked,
-                    verifyAnswers: verifyAnswersToggle.checked, profile: modelProfileSelect.value, temperature: Number(temperatureControl.value)
+                    verifyAnswers: verifyAnswersToggle.checked, profile: modelProfileSelect.value, temperature: Number(temperatureControl.value),
+                    googleSearchEngineId: googleSearchEngineId.value.trim().slice(0, 180)
                 }));
             } catch (error) { statusText.textContent = 'Settings could not be saved in this browser.'; }
             const thread = activeThread();
@@ -1848,6 +1961,23 @@
             artifactPreview.srcdoc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'"><style>html,body{margin:0;min-height:100%;display:grid;place-items:center;background:#f8fafc}svg{width:min(100%,800px);height:auto;max-height:100vh}</style>' + match[0];
             artifactPreview.hidden = false;
         }
+        function downloadArtifactSvg() {
+            const match = artifactEditor.value.match(/<svg\b[\s\S]*?<\/svg>/i);
+            if (!match) { statusText.textContent = 'Create an SVG illustration first, then download it here.'; return; }
+            const parsed = new DOMParser().parseFromString(match[0], 'image/svg+xml');
+            const root = parsed.documentElement;
+            if (!root || root.localName.toLowerCase() !== 'svg' || parsed.querySelector('parsererror')) { statusText.textContent = 'This SVG could not be saved. Preview or revise it, then try again.'; return; }
+            root.querySelectorAll('script,foreignObject,style,iframe').forEach(node => node.remove());
+            root.querySelectorAll('*').forEach(node => Array.from(node.attributes).forEach(attribute => {
+                const name = attribute.name.toLowerCase(), value = attribute.value.trim();
+                if (name.startsWith('on') || ((name === 'href' || name.endsWith(':href')) && value && !value.startsWith('#') && !/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(value))) node.removeAttribute(attribute.name);
+            }));
+            const blob = new Blob([new XMLSerializer().serializeToString(root)], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = 'voicecommand-illustration.svg'; link.click();
+            window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+            statusText.textContent = 'SVG illustration downloaded.';
+        }
         function playAudioOverview() {
             const replies = aiHistory.filter(item => item && item.role === 'assistant' && typeof item.content === 'string').slice(-4).map(item => item.content.trim()).filter(Boolean);
             if (!replies.length) { statusText.textContent = 'There are no recent assistant replies to read yet.'; return; }
@@ -1883,6 +2013,7 @@
                 catch (error) { statusText.textContent = 'Camera capture is not supported in this browser. Use Attach to choose a photo.'; }
             });
             previewArtifactButton.addEventListener('click', updateArtifactPreview);
+            downloadArtifactButton.addEventListener('click', downloadArtifactSvg);
             newChatButton.addEventListener('click', startNewThread);
             historySearch.addEventListener('input', renderThreadList);
             historyFolderFilter.addEventListener('change', renderThreadList);
@@ -1927,6 +2058,12 @@
                 }
             });
             [webSearchToggle, imageUnderstandingToggle, verifyAnswersToggle, modelProfileSelect, temperatureControl].forEach(control => control.addEventListener('change', saveToolSettings));
+            googleSearchEngineId.addEventListener('change', () => {
+                saveToolSettings();
+                googleSearchSetupStatus.textContent = googleSearchEngineId.value.trim()
+                    ? 'Google search ID saved in this browser. Reload the page after changing it.'
+                    : 'Add your Google Programmable Search Engine ID (cx) to enable Google-backed answers.';
+            });
             saveMemoryButton.addEventListener('click', () => {
                 if (!addMemory(memoryInput.value)) { statusText.textContent = 'Memory not saved. Add a non-sensitive preference or detail.'; return; }
                 memoryInput.value = '';
@@ -2169,7 +2306,12 @@
         function enterChatMode() {
             guestModeEntered = true;
             entryScreen.hidden = true;
+            entryScreen.style.display = 'none';
             chatApp.hidden = false;
+            chatApp.style.display = 'block';
+            statusText.textContent = languageSelect.value === 'el-GR'
+                ? 'Η συνομιλία επισκέπτη είναι έτοιμη. Οι συνομιλίες αποθηκεύονται σε αυτό το πρόγραμμα περιήγησης.'
+                : 'Guest chat is ready. Chats save in this browser.';
             updateChatTimeoutUI();
             scheduleConversationSave();
             updateContextReadout();
@@ -2225,46 +2367,11 @@
             }
         }
 
-        async function handleGoogleSync() {
-            if (!supabaseClient) {
-                setAccountStatus('syncUnavailable');
-                return;
-            }
-            if (window.location.protocol === 'file:') {
-                setAccountStatus('syncLocalFile');
-                return;
-            }
-            googleSyncButton.disabled = true;
-            try {
-                const { data, error } = await supabaseClient.auth.getSession();
-                if (error) throw error;
-                if (!data.session || !data.session.user) {
-                    await updateDeveloperAdminState(null);
-                    setAccountStatus('syncStarting');
-                    const returnUrl = new URL(window.location.href);
-                    returnUrl.search = '';
-                    returnUrl.hash = '';
-                    try { sessionStorage.setItem(GOOGLE_SYNC_PENDING_KEY, '1'); } catch (storageError) { /* The user can tap sync again after sign-in. */ }
-                    const { error: authError } = await supabaseClient.auth.signInWithOAuth({
-                        provider: 'google',
-                        options: {
-                            redirectTo: returnUrl.href,
-                            queryParams: { prompt: 'select_account' }
-                        }
-                    });
-                    if (authError) {
-                        try { sessionStorage.removeItem(GOOGLE_SYNC_PENDING_KEY); } catch (storageError) { /* Ignore unavailable session storage. */ }
-                        throw authError;
-                    }
-                    return;
-                }
-                await updateDeveloperAdminState(data.session);
-                await syncAccountAndEnter(data.session.user.id);
-            } catch (error) {
-                setAccountStatus('syncError');
-            } finally {
-                googleSyncButton.disabled = false;
-            }
+        function handleGoogleSync() {
+            const syncMessage = languageSelect && languageSelect.value === 'el-GR'
+                ? 'Ο συγχρονισμός Google δεν είναι διαθέσιμος αυτή τη στιγμή. Οι συνομιλίες σου παραμένουν σε αυτό το πρόγραμμα περιήγησης.'
+                : 'Google account sync is unavailable at the moment. Your chats stay saved in this browser.';
+            accountStatus.textContent = syncMessage;
         }
 
         async function syncAccountAndEnter(userId) {
@@ -2783,7 +2890,7 @@
         }
 
         function normalizeCommonTypos(text) {
-            const corrections = { waether: 'weather', weahter: 'weather', wheather: 'weather', forecst: 'forecast', forcast: 'forecast', reseach: 'research', resarch: 'research', reserch: 'research', reseacher: 'researcher', reseracher: 'researcher', tehm: 'them', teh: 'the', recieve: 'receive', langauge: 'language', grek: 'Greek' };
+            const corrections = { waether: 'weather', weahter: 'weather', wheather: 'weather', forecst: 'forecast', forcast: 'forecast', reseach: 'research', resarch: 'research', reserch: 'research', reseacher: 'researcher', reseracher: 'researcher', tehm: 'them', teh: 'the', recieve: 'receive', langauge: 'language', grek: 'Greek', builtg: 'built', buildg: 'build', buildt: 'built', wne: 'when' };
             return String(text || '').replace(/[\p{L}]+/gu, word => corrections[word.toLocaleLowerCase()] || word);
         }
         function normalizeSearchText(text) {
@@ -2858,30 +2965,95 @@
             })));
         }
 
+        const GOOGLE_CSE_GNAME = 'voicecommand_google_web';
+        let googleCseLoadPromise = null;
+        let googleCseLoadedEngineId = '';
+        let googleCseElement = null;
+        let pendingGoogleCseSearch = null;
+        function googleCseResultsReady(gname, query, promos, results) {
+            const pending = pendingGoogleCseSearch;
+            if (!pending || gname !== GOOGLE_CSE_GNAME) return true;
+            const normalized = normalizeSearchResults((Array.isArray(results) ? results : []).map(result => ({
+                url: result.url,
+                title: result.titleNoFormatting || result.title,
+                snippet: result.contentNoFormatting || result.content || ''
+            })));
+            pending.finish(null, normalized);
+            return true;
+        }
+        function loadGoogleCse(engineId) {
+            if (googleCseElement && googleCseLoadedEngineId === engineId) return Promise.resolve(googleCseElement);
+            if (googleCseLoadPromise) return googleCseLoadPromise;
+            if (googleCseLoadedEngineId && googleCseLoadedEngineId !== engineId) return Promise.reject(new Error('Google search engine ID changed. Reload the page to use the new ID.'));
+            googleCseLoadPromise = new Promise((resolve, reject) => {
+                let finished = false;
+                const timer = window.setTimeout(() => fail(new Error('Google Search did not load. Check your connection and Google engine ID.')), 20000);
+                const fail = error => {
+                    if (finished) return;
+                    finished = true; clearTimeout(timer); googleCseLoadPromise = null; reject(error);
+                };
+                const host = document.getElementById('googleSearchElementHost') || document.createElement('div');
+                host.id = 'googleSearchElementHost'; host.setAttribute('aria-hidden', 'true');
+                host.style.cssText = 'position:fixed;left:-10000px;top:0;width:900px;height:700px;overflow:hidden';
+                if (!host.isConnected) document.body.appendChild(host);
+                window.__gcse = {
+                    parsetags: 'explicit',
+                    searchCallbacks: { web: { ready: googleCseResultsReady } },
+                    initializationCallback: () => {
+                        try {
+                            window.google.search.cse.element.render({
+                                div: 'googleSearchElementHost', tag: 'searchresults-only', gname: GOOGLE_CSE_GNAME,
+                                attributes: { webSearchResultSetSize: 'large', webSearchSafesearch: 'active' }
+                            });
+                            const findElement = attempts => {
+                                if (finished) return;
+                                const element = window.google.search.cse.element.getElement(GOOGLE_CSE_GNAME);
+                                if (element && typeof element.execute === 'function') {
+                                    finished = true; clearTimeout(timer); googleCseLoadedEngineId = engineId; googleCseElement = element; resolve(element); return;
+                                }
+                                if (attempts > 20) { fail(new Error('Google Search could not start its results panel.')); return; }
+                                window.setTimeout(() => findElement(attempts + 1), 100);
+                            };
+                            findElement(0);
+                        } catch (error) { fail(new Error('Google Search could not initialize. Check the engine ID in Controls.')); }
+                    }
+                };
+                const script = document.createElement('script');
+                script.async = true;
+                script.src = 'https://cse.google.com/cse.js?cx=' + encodeURIComponent(engineId);
+                script.onerror = () => fail(new Error('Google Search could not load. Check your connection and engine ID.'));
+                document.head.appendChild(script);
+            }).finally(() => { if (!googleCseElement) googleCseLoadPromise = null; });
+            return googleCseLoadPromise;
+        }
+        async function searchGoogleProgrammableEngine(query, signal) {
+            const engineId = googleSearchEngineId.value.trim();
+            if (!engineId) throw new Error('Google Search needs a Programmable Search Engine ID (cx). Open Controls, add the ID, and try again.');
+            if (!/^[\w:-]{4,180}$/u.test(engineId)) throw new Error('That Google search engine ID does not look valid. Check the cx value in Controls.');
+            if (signal && signal.aborted) throw new DOMException('Search stopped.', 'AbortError');
+            const element = await loadGoogleCse(engineId);
+            return new Promise((resolve, reject) => {
+                let settled = false;
+                const cleanup = () => {
+                    clearTimeout(timer);
+                    if (signal) signal.removeEventListener('abort', onAbort);
+                    if (pendingGoogleCseSearch && pendingGoogleCseSearch.finish === finish) pendingGoogleCseSearch = null;
+                };
+                const finish = (error, value) => {
+                    if (settled) return;
+                    settled = true; cleanup();
+                    if (error) reject(error); else resolve(value);
+                };
+                const onAbort = () => finish(new DOMException('Search stopped.', 'AbortError'));
+                const timer = window.setTimeout(() => finish(new Error('Google Search took too long to respond. Try again.')), 20000);
+                if (signal) signal.addEventListener('abort', onAbort, { once: true });
+                pendingGoogleCseSearch = { finish };
+                try { element.execute(query.slice(0, 500)); }
+                catch (error) { finish(new Error('Google Search could not run this query. Check the engine settings.')); }
+            });
+        }
         async function searchInternet(query, signal) {
-            let primaryError = null;
-            try {
-                const url = new URL('https://cl0q.com/search');
-                url.search = new URLSearchParams({ q: query.slice(0, 500), limit: '5', safe: '1' }).toString();
-                const response = await fetch(url, { signal, headers: { Accept: 'application/json' }, referrerPolicy: 'no-referrer' });
-                if (!response.ok) throw new Error('cl0q returned HTTP ' + response.status + '.');
-                const payload = await response.json();
-                const rawResults = Array.isArray(payload.results) ? payload.results : Array.isArray(payload.result) ? payload.result : Array.isArray(payload.items) ? payload.items : [];
-                const results = normalizeSearchResults(rawResults);
-                if (results.length) return results;
-            } catch (error) {
-                if (error && error.name === 'AbortError') throw error;
-                primaryError = error;
-            }
-            try {
-                const fallbackResults = await searchWikipedia(query, signal);
-                if (fallbackResults.length) return fallbackResults;
-                if (!primaryError) return [];
-            } catch (error) {
-                if (error && error.name === 'AbortError') throw error;
-                throw new Error('Both web search providers were unavailable. ' + (primaryError && primaryError.message ? primaryError.message : '') + ' ' + (error && error.message ? error.message : ''));
-            }
-            return [];
+            return searchGoogleProgrammableEngine(query, signal);
         }
 
         function appendSearchSources(responseNode, results) {
@@ -3032,7 +3204,8 @@
                     statusText.textContent = copy().ready;
                 } else {
                     searchFailed = true;
-                    responseNode.textContent = greekAnswer ? 'Δεν μπόρεσα να ολοκληρώσω την αναζήτηση αυτή τη στιγμή. Δοκίμασε ξανά σε λίγο.' : webSearchCopy().failed;
+                    const googleSetupProblem = error && typeof error.message === 'string' && /Google Search needs|Google search engine ID|That Google search engine ID/i.test(error.message);
+                    responseNode.textContent = googleSetupProblem && !greekAnswer ? error.message : greekAnswer ? 'Δεν μπόρεσα να ολοκληρώσω την αναζήτηση Google. Έλεγξε το αναγνωριστικό cx στις Ρυθμίσεις και δοκίμασε ξανά.' : webSearchCopy().failed;
                     statusText.textContent = responseNode.textContent;
                     playReply(responseNode.textContent);
                     updateHealthPill('error');
@@ -3258,7 +3431,8 @@
                 return;
             }
             const routingMessage = normalizeCommonTypos(message);
-            const asksAppBuildYear = /\bwhen\s+(?:was|is)\s+(?:voicecommand|this app|the app|it)\s+(?:built|build|created|made|developed)\b|\bwhat year\s+(?:was|did)\s+(?:voicecommand|this app|the app|it)\s+(?:built|build|created|made)\b|\b(?:voicecommand|this app|the app)\b.{0,32}\b(?:built|created|made|developed)\b.{0,20}\bwhen\b/i.test(routingMessage) || /(?:ποτε\s+(?:φτιαχτηκε|δημιουργηθηκε|κατασκευαστηκε)|ποια\s+χρονολογια\s+.*(?:φτιαχτηκε|δημιουργηθηκε)).*(?:voicecommand|εφαρμογη|αυτο)/iu.test(routingMessage);
+            const asksBuildYear = /\b(?:when|what year|which year|how long ago)\b/i.test(routingMessage) && /\b(?:built|build|created|made|developed|released)\b/i.test(routingMessage) && /\b(?:voicecommand|this app|the app|this ai|the ai|assistant|you|yourself|it)\b/i.test(routingMessage);
+            const asksAppBuildYear = asksBuildYear || /(?:ποτε\s+(?:φτιαχτηκε|δημιουργηθηκε|κατασκευαστηκε)|ποια\s+χρονολογια\s+.*(?:φτιαχτηκε|δημιουργηθηκε)).*(?:voicecommand|εφαρμογη|αυτο)/iu.test(routingMessage);
             if (asksAppBuildYear) {
                 speak(containsGreekText(message) || languageSelect.value === 'el-GR' ? 'Το VoiceCommand δημιουργήθηκε το 2023.' : 'VoiceCommand was built in 2023.', 'App information', 'Configured build-year answer.');
                 return;
