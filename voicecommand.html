@@ -769,6 +769,7 @@
         const MEMORY_KEY = 'voicecommand-long-term-memory-v1';
         const WORKSPACE_FILES_KEY = 'voicecommand-workspace-files-v1';
         const TOOL_SETTINGS_KEY = 'voicecommand-tool-settings-v1';
+        const DEFAULT_GOOGLE_SEARCH_ENGINE_ID = '31589391417ac403e';
         const APP_VERSION = '1.19.000';
         const GEMS_KEY = 'voicecommand-custom-gems-v1';
         const TASKS_KEY = 'voicecommand-local-tasks-v1';
@@ -1872,7 +1873,8 @@
             let settings = {};
             try { settings = JSON.parse(localStorage.getItem(TOOL_SETTINGS_KEY) || '{}') || {}; } catch (error) { settings = {}; }
             webSearchToggle.checked = settings.webSearch !== false;
-            googleSearchEngineId.value = String(settings.googleSearchEngineId || '').slice(0, 180);
+            googleSearchEngineId.value = String(settings.googleSearchEngineId || DEFAULT_GOOGLE_SEARCH_ENGINE_ID).slice(0, 180);
+            if (googleSearchSetupStatus) googleSearchSetupStatus.textContent = 'Google search is configured. Searches go to Google with SafeSearch enabled.';
             imageUnderstandingToggle.checked = settings.imageUnderstanding !== false;
             verifyAnswersToggle.checked = settings.verifyAnswers !== false;
             modelProfileSelect.value = settings.profile === 'deep' ? 'deep' : 'fast';
