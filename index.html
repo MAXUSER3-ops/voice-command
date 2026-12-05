@@ -437,8 +437,8 @@
             <label class="drawer-field" for="temperatureControl">Style <span class="slider-labels"><span>Precise</span><span>Creative</span></span><input id="temperatureControl" type="range" min="20" max="90" value="55"></label>
             <section class="drawer-section"><h3>Tools</h3>
                 <label class="toggle-row"><span>Web search</span><input id="webSearchToggle" type="checkbox" checked></label>
-                <label class="drawer-field" for="googleSearchEngineId">Google search engine ID (cx)<input id="googleSearchEngineId" type="text" inputmode="url" autocomplete="off" placeholder="Paste your Google cx ID"></label>
-                <p id="googleSearchSetupStatus" class="feature-note">Create a Google Programmable Search Engine set to search the whole web, then paste its ID here. Saved only in this browser. <a href="https://programmablesearchengine.google.com/controlpanel/all" target="_blank" rel="noopener">Open Google setup</a></p>
+                <input id="googleSearchEngineId" type="hidden">
+                <p id="googleSearchSetupStatus" class="feature-note">Google web search is configured with SafeSearch enabled.</p>
                 <label class="toggle-row"><span>Image understanding</span><input id="imageUnderstandingToggle" type="checkbox" checked></label>
                 <label class="toggle-row"><span>Fact-check web answers (Detailed mode)</span><input id="verifyAnswersToggle" type="checkbox" checked></label>
                 <label class="toggle-row unavailable-toggle"><span>Code execution <small>Unavailable in this app</small></span><input type="checkbox" disabled></label>
@@ -1869,12 +1869,22 @@
             healthPill.classList.toggle('error', state === 'error');
             healthText.textContent = (state === 'busy' ? 'Working' : state === 'error' ? 'Needs attention' : 'Ready') + ' · ' + (activeModelId || 'on-device') + ' · v' + APP_VERSION + (activeReplyLatency ? ' · ' + activeReplyLatency + ' ms' : '');
         }
+        function normalizeGoogleSearchEngineId(value) {
+            const raw = String(value || '').trim();
+            const embedded = raw.match(/(?:[?&]|&amp;)cx=([a-z0-9:_-]+)/i);
+            const candidate = (embedded ? embedded[1] : raw).trim();
+            return /^[\w:-]{4,180}$/u.test(candidate) ? candidate : '';
+        }
         function initializeToolSettings() {
             let settings = {};
             try { settings = JSON.parse(localStorage.getItem(TOOL_SETTINGS_KEY) || '{}') || {}; } catch (error) { settings = {}; }
             webSearchToggle.checked = settings.webSearch !== false;
-            googleSearchEngineId.value = String(settings.googleSearchEngineId || DEFAULT_GOOGLE_SEARCH_ENGINE_ID).slice(0, 180);
-            if (googleSearchSetupStatus) googleSearchSetupStatus.textContent = 'Google search is configured. Searches go to Google with SafeSearch enabled.';
+            const storedGoogleId = normalizeGoogleSearchEngineId(settings.googleSearchEngineId);
+            googleSearchEngineId.value = storedGoogleId || DEFAULT_GOOGLE_SEARCH_ENGINE_ID;
+            if (settings.googleSearchEngineId !== googleSearchEngineId.value) {
+                try { localStorage.setItem(TOOL_SETTINGS_KEY, JSON.stringify({ ...settings, googleSearchEngineId: googleSearchEngineId.value })); } catch (error) { /* Use the built-in Google engine for this visit. */ }
+            }
+            if (googleSearchSetupStatus) googleSearchSetupStatus.textContent = 'Google web search is configured with SafeSearch enabled.';
             imageUnderstandingToggle.checked = settings.imageUnderstanding !== false;
             verifyAnswersToggle.checked = settings.verifyAnswers !== false;
             modelProfileSelect.value = settings.profile === 'deep' ? 'deep' : 'fast';
@@ -1888,7 +1898,7 @@
                 localStorage.setItem(TOOL_SETTINGS_KEY, JSON.stringify({
                     webSearch: webSearchToggle.checked, imageUnderstanding: imageUnderstandingToggle.checked,
                     verifyAnswers: verifyAnswersToggle.checked, profile: modelProfileSelect.value, temperature: Number(temperatureControl.value),
-                    googleSearchEngineId: googleSearchEngineId.value.trim().slice(0, 180)
+                    googleSearchEngineId: normalizeGoogleSearchEngineId(googleSearchEngineId.value) || DEFAULT_GOOGLE_SEARCH_ENGINE_ID
                 }));
             } catch (error) { statusText.textContent = 'Settings could not be saved in this browser.'; }
             const thread = activeThread();
@@ -3029,9 +3039,7 @@
             return googleCseLoadPromise;
         }
         async function searchGoogleProgrammableEngine(query, signal) {
-            const engineId = googleSearchEngineId.value.trim();
-            if (!engineId) throw new Error('Google Search needs a Programmable Search Engine ID (cx). Open Controls, add the ID, and try again.');
-            if (!/^[\w:-]{4,180}$/u.test(engineId)) throw new Error('That Google search engine ID does not look valid. Check the cx value in Controls.');
+            const engineId = normalizeGoogleSearchEngineId(googleSearchEngineId.value) || DEFAULT_GOOGLE_SEARCH_ENGINE_ID;
             if (signal && signal.aborted) throw new DOMException('Search stopped.', 'AbortError');
             const element = await loadGoogleCse(engineId);
             return new Promise((resolve, reject) => {
